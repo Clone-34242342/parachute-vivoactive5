@@ -1,0 +1,5 @@
+<resources>
+    <fonts>
+        <font id="MenuFont" filename="fonts/MenuFont.fnt" />
+    </fonts>
+</resources>

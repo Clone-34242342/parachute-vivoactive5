@@ -1,0 +1,24 @@
+# Local builds and simulator output
+*.prg
+*.prg.debug.xml
+mir/
+internal-mir/
+external-mir/
+gen/
+bin/
+*.log
+!tests/data/*.log
+
+# Keep user-supplied ROMs, save data, and signing keys private
+*.gb
+*.gbc
+*.sav
+*.ram
+*.der
+*.pem
+*.key
+.env
+
+# Python tooling output
+__pycache__/
+*.pyc
