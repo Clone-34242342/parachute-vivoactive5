@@ -15,6 +15,11 @@ class FishMotion {
     var missCodes;
     var missTargetCode;
     var missEnd;
+    var freezeFrames;
+    var postMissDwell;
+    var previousPhase;
+    var previousPhaseFrames;
+    var previousAnimFrames;
 
     function initialize() {
         dwell = [257, 5, 257, 5, 257, 257, 5, 257, 5, 257];
@@ -25,6 +30,7 @@ class FishMotion {
     }
 
     function reset() {
+        dwell = [257, 5, 257, 5, 257, 257, 5, 257, 5, 257];
         phase = 0;
         // The ROM's first visible frame is age zero of phase zero.
         phaseFrames = -1;
@@ -37,6 +43,8 @@ class FishMotion {
         missX = 20;
         missTargetCode = 0;
         missEnd = 0;
+        freezeFrames = 0;
+        postMissDwell = false;
     }
 
     function setState(savedPhase, savedFrames, savedAnim) {
@@ -46,6 +54,15 @@ class FishMotion {
         missActive = false;
         missTargetCode = 0;
         missEnd = 0;
+        freezeFrames = 0;
+    }
+
+    function setTimingState(savedFreezeFrames, savedPostMissDwell) {
+        freezeFrames = savedFreezeFrames;
+        postMissDwell = savedPostMissDwell;
+        if (postMissDwell) {
+            dwell = [241, 5, 241, 5, 241, 241, 5, 241, 5, 241];
+        }
     }
 
     function setMissState(active, savedPhase, savedAge, firstDuration,
@@ -64,6 +81,13 @@ class FishMotion {
     }
 
     function advance() {
+        previousPhase = phase;
+        previousPhaseFrames = phaseFrames;
+        previousAnimFrames = animFrames;
+        if (freezeFrames > 0) {
+            freezeFrames -= 1;
+            return;
+        }
         phaseFrames += 1;
         animFrames += 1;
         if (phaseFrames >= dwell[phase]) {
@@ -71,6 +95,15 @@ class FishMotion {
             phaseFrames = 0;
             animFrames = 0;
         }
+    }
+
+    function beginBounce() {
+        // The ROM holds C2F5 for 13 frames each time a swimmer bounces off
+        // Cheep Cheep. The first held frame is the impact frame itself.
+        phase = previousPhase;
+        phaseFrames = previousPhaseFrames;
+        animFrames = previousAnimFrames;
+        freezeFrames = 12;
     }
 
     function beginMiss(lane) {
@@ -148,6 +181,10 @@ class FishMotion {
                 // The ROM resumes ordinary fish movement two frames before
                 // the miss flag clears.
                 missActive = false;
+                // After the miss route, the ROM reloads the station timer
+                // with 240 rather than the initial 256.
+                postMissDwell = true;
+                dwell = [241, 5, 241, 5, 241, 241, 5, 241, 5, 241];
                 phase = missX <= 20 ? 0 : (missX >= 84 ? 4 : 2);
                 phaseFrames = dwell[phase] - 8;
                 animFrames = 11;
@@ -203,6 +240,6 @@ class FishMotion {
     function state() {
         return [phase, phaseFrames, animFrames, missActive, missPhase,
                 missAge, missFirstDuration, missX, missStaleFrames,
-                missTargetCode, missEnd];
+                missTargetCode, missEnd, freezeFrames, postMissDwell];
     }
 }

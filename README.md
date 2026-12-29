@@ -1,19 +1,19 @@
-# Parachute v0.39 for vívoactive 5
+# Parachute v0.40 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.39 release provides the installable PRG and a
+watch build. The GitHub v0.40 release provides the installable PRG and a
 source ZIP. The original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
 
-The recorded fixed-seed Easy replay matches 41 score and miss-start events
-through score 38. See `docs/rom_side_by_side_v0.39.md` and the replay files
+The recorded fixed-seed Easy replay matches 43 score and miss-start events
+through score 40. See `docs/rom_side_by_side_v0.40.md` and the replay files
 under `tests/data`. To check those files, run:
 
 ```sh
 python3 tools/verify_side_by_side_events.py \
-  tests/data/easy_bot_v039_38_rom_events.csv \
-  tests/data/easy_bot_v039_38_watch.log
+  tests/data/easy_bot_v040_40_rom_events.csv \
+  tests/data/easy_bot_v040_40_watch.log
 ```
 
 This Connect IQ watch app uses graphics extracted from the ROM supplied by the
@@ -23,6 +23,20 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.40 fish timing and collision audit
+
+The ROM pauses Cheep Cheep's timer for 13 frames after a bounce and uses a
+240-frame station timer after a miss. The updated model matches the sampled
+fish rescue at frame 5116; the previous build treated it as a miss. A paired
+normal-speed replay now matches score 40 and the following miss. The ROM
+catch-window sweep found only two valid frames for a long-path Toad and four
+for a short-path Yoshi or DK Jr. See `docs/rom_catch_window_audit_v0.40.md`.
+
+Easy and Hard share the extracted score table. A controlled same-seed ROM
+probe found matching gameplay state through score 150 and tracked events
+through score 300. The prior Hard-only bonus fall multiplier was removed;
+normal Hard gameplay still needs broader side-by-side testing.
 
 ## v0.39 clock seconds
 

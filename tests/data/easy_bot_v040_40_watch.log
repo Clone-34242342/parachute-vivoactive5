@@ -1,0 +1,243 @@
+INPUT tap x 196 y 199 state 0 buttons false flick false
+DIFF spawn time 17
+DIFF spawn counter 46 index 62 kind 2 lane 1
+DIFF spawn time 49
+DIFF spawn counter 78 index 78 kind 0 lane 0
+DIFF score frame 142 counter 171 score 1
+DIFF scripted move frame 146 from 1 by -1
+DIFF spawn time 193
+DIFF spawn counter 222 index 30 kind 0 lane 1
+DIFF score frame 368 counter 141 score 2
+DIFF scripted move frame 369 from 0 by 1
+DIFF spawn time 401
+DIFF spawn counter 174 index 14 kind 0 lane 0
+DIFF score frame 496 counter 13 score 3
+DIFF scripted move frame 498 from 1 by -1
+DIFF spawn time 545
+DIFF spawn counter 62 index 30 kind 2 lane 1
+PERF gap 99/102 long 0 draw 0/1 drops 2 turn 0 free 641880
+DIFF scripted move frame 642 from 0 by 1
+DIFF score frame 670 counter 187 score 4
+DIFF scripted move frame 671 from 1 by -1
+DIFF score frame 720 counter 237 score 5
+DIFF spawn time 721
+DIFF spawn counter 238 index 46 kind 0 lane 0
+DIFF spawn time 849
+DIFF spawn counter 110 index 190 kind 0 lane 1
+DIFF attempt 913 count 2/2 cap 3 timer 15 rng 46 objects 0/2/95 0/1/63
+DIFF attempt 929 count 2/2 cap 3 timer 15 rng 78 objects 0/2/111 0/1/79
+DIFF attempt 945 count 2/2 cap 3 timer 15 rng 126 objects 0/2/127 0/2/15
+DIFF attempt 961 count 2/2 cap 3 timer 15 rng 94 objects 0/2/143 0/2/31
+DIFF spawn time 961
+DIFF spawn counter 222 index 222 kind 0 lane 0
+DIFF score frame 1040 counter 45 score 6
+DIFF scripted move frame 1041 from 0 by 1
+DIFF spawn time 1073
+DIFF spawn counter 78 index 158 kind 0 lane 1
+DIFF score frame 1152 counter 157 score 7
+DIFF scripted move frame 1153 from 1 by -1
+DIFF spawn time 1169
+DIFF spawn counter 174 index 238 kind 0 lane 0
+PERF gap 99/101 long 0 draw 0/2 drops 3 turn 0 free 641632
+DIFF score frame 1280 counter 29 score 8
+DIFF scripted move frame 1281 from 0 by 1
+DIFF spawn time 1281
+DIFF spawn counter 30 index 94 kind 0 lane 1
+DIFF score frame 1376 counter 125 score 9
+DIFF scripted move frame 1377 from 1 by -1
+DIFF spawn time 1377
+DIFF spawn counter 126 index 126 kind 0 lane 2
+DIFF score frame 1488 counter 237 score 10
+DIFF scripted move frame 1489 from 0 by 1
+DIFF spawn time 1521
+DIFF spawn counter 14 index 142 kind 0 lane 0
+DIFF score frame 1584 counter 77 score 11
+DIFF scripted move frame 1585 from 1 by 1
+DIFF spawn time 1617
+DIFF spawn counter 110 index 158 kind 1 lane 2
+DIFF score frame 1680 counter 173 score 12
+DIFF scripted move frame 1681 from 2 by -1
+DIFF spawn time 1681
+DIFF spawn counter 174 index 30 kind 0 lane 1
+DIFF scripted move frame 1689 from 1 by -1
+DIFF scripted move frame 1730 from 0 by 1
+DIFF scripted move frame 1738 from 1 by 1
+DIFF score frame 1758 counter 251 score 13
+DIFF scripted move frame 1759 from 2 by -1
+DIFF scripted move frame 1767 from 1 by -1
+PERF gap 100/102 long 0 draw 0/1 drops 3 turn 0 free 641608
+DIFF score frame 1840 counter 77 score 14
+DIFF scripted move frame 1841 from 0 by 1
+DIFF spawn time 1857
+DIFF spawn counter 94 index 94 kind 0 lane 0
+DIFF timer frame 1953 score 14 speed 64 fraction 0 active 2 index 206
+DIFF attempt 1953 count 2/2 cap 3 timer 15 rng 206 objects 0/2/191 0/1/95
+DIFF timer frame 1969 score 14 speed 64 fraction 0 active 2 index 254
+DIFF attempt 1969 count 2/2 cap 3 timer 15 rng 254 objects 0/2/207 0/2/15
+DIFF spawn time 1969
+DIFF spawn counter 206 index 62 kind 0 lane 2
+DIFF score frame 1984 counter 221 score 15
+DIFF scripted move frame 1985 from 1 by -1
+DIFF timer frame 1985 score 15 speed 68 fraction 4 active 2 index 174
+DIFF timer frame 2000 score 15 speed 68 fraction 0 active 2 index 105
+DIFF timer frame 2016 score 15 speed 68 fraction 0 active 2 index 25
+DIFF timer frame 2031 score 15 speed 68 fraction 60 active 2 index 88
+DIFF attempt 2031 count 2/2 cap 3 timer 15 rng 88 objects 0/2/79 0/1/63
+DIFF timer frame 2046 score 15 speed 68 fraction 56 active 2 index 193
+DIFF attempt 2046 count 2/2 cap 3 timer 15 rng 193 objects 0/2/95 0/1/79
+DIFF spawn time 2046
+DIFF spawn counter 27 index 49 kind 0 lane 0
+DIFF score frame 2165 counter 146 score 16
+DIFF scripted move frame 2166 from 0 by 1
+DIFF spawn time 2166
+DIFF spawn counter 147 index 149 kind 3 lane 2
+DIFF scripted move frame 2174 from 1 by 1
+DIFF score frame 2256 counter 237 score 17
+DIFF scripted move frame 2257 from 2 by -1
+DIFF scripted move frame 2265 from 1 by -1
+DIFF spawn time 2272
+DIFF spawn counter 253 index 165 kind 0 lane 0
+DIFF score frame 2331 counter 56 score 18
+DIFF spawn time 2332
+DIFF spawn counter 57 index 199 kind 2 lane 2
+DIFF fall start frame 2348 age 80 source 1
+DIFF cannon queued frame 2348
+DIFF spawn time 2362
+DIFF spawn counter 87 index 73 kind 0 lane 1
+PERF gap 100/103 long 0 draw 0/2 drops 4 turn 0 free 641216
+DIFF scripted move frame 2408 from 0 by 1
+DIFF scripted move frame 2416 from 1 by 1
+DIFF score frame 2434 counter 159 score 19
+DIFF scripted move frame 2435 from 2 by -1
+DIFF attempt 2437 count 2/3 cap 3 timer 15 rng 188 objects 3/4/94 0/2/94
+DIFF scripted move frame 2443 from 1 by -1
+DIFF attempt 2452 count 2/3 cap 3 timer 15 rng 47 objects 3/4/110 0/2/110
+DIFF attempt 2467 count 2/3 cap 3 timer 15 rng 246 objects 3/4/126 0/2/126
+DIFF spawn roll before frame 2467 rng 184 last 1
+DIFF spawn time 2467
+DIFF spawn counter 192 index 254 kind 0 lane 0
+DIFF cannon fires frame 2529
+DIFF score detail frame 2558 score 20 boat 0 [3/5/29/2] [0/2/223/0] [0/2/128/1] [0/2/16/0]
+DIFF score frame 2558 counter 27 score 20
+DIFF scripted move frame 2559 from 0 by 1
+DIFF cannon falls frame 2619
+DIFF score frame 2647 counter 116 score 21
+DIFF scripted move frame 2648 from 1 by -1
+DIFF spawn time 2663
+DIFF spawn counter 132 index 104 kind 0 lane 1
+DIFF miss time 2714
+DIFF miss start counter 183 index 103 kind 3 lane 2
+DIFF miss end counter 181 index 41
+PERF gap 100/102 long 0 draw 0/1 drops 4 turn 0 free 641520
+DIFF spawn time 2978
+DIFF spawn counter 191 index 255 kind 0 lane 0
+DIFF spawn time 3008
+DIFF spawn counter 221 index 187 kind 2 lane 1
+DIFF spawn time 3054
+DIFF spawn counter 11 index 99 kind 0 lane 0
+DIFF scripted move frame 3087 from 0 by 1
+DIFF score frame 3126 counter 83 score 22
+DIFF spawn time 3129
+DIFF spawn counter 86 index 190 kind 2 lane 2
+DIFF scripted move frame 3137 from 1 by -1
+DIFF score frame 3264 counter 221 score 23
+DIFF spawn time 3279
+DIFF spawn counter 236 index 74 kind 2 lane 0
+DIFF score frame 3340 counter 41 score 24
+DIFF spawn time 3355
+DIFF spawn counter 56 index 172 kind 1 lane 2
+DIFF score frame 3412 counter 113 score 25
+DIFF spawn time 3430
+DIFF spawn counter 131 index 237 kind 0 lane 1
+DIFF scripted move frame 3467 from 0 by 1
+DIFF scripted move frame 3475 from 1 by 1
+DIFF score frame 3523 counter 224 score 26
+DIFF spawn time 3566
+DIFF spawn counter 11 index 123 kind 0 lane 0
+PERF gap 100/103 long 0 draw 0/1 drops 3 turn 0 free 640920
+DIFF score frame 3640 counter 85 score 27
+DIFF spawn time 3641
+DIFF spawn counter 86 index 118 kind 2 lane 1
+DIFF scripted move frame 3718 from 2 by -1
+DIFF score frame 3718 counter 163 score 28
+DIFF spawn time 3746
+DIFF spawn counter 191 index 161 kind 0 lane 0
+DIFF score frame 3758 counter 203 score 29
+DIFF spawn time 3776
+DIFF spawn counter 221 index 253 kind 0 lane 2
+DIFF scripted move frame 3817 from 1 by -1
+DIFF score frame 3852 counter 41 score 30
+DIFF full-slot retry 3852 score 30
+DIFF spawn time 3852
+DIFF spawn counter 41 index 31 kind 2 lane 0
+DIFF spawn time 3894
+DIFF spawn counter 83 index 33 kind 0 lane 1
+DIFF score frame 3949 counter 138 score 31
+DIFF spawn time 3980
+DIFF spawn counter 169 index 13 kind 0 lane 0
+DIFF score frame 4022 counter 211 score 32
+DIFF scripted move frame 4027 from 0 by 1
+DIFF spawn time 4037
+DIFF spawn counter 226 index 6 kind 0 lane 1
+DIFF miss time 4065
+DIFF miss start counter 254 index 42 kind 0 lane 2
+PERF gap 100/102 long 0 draw 0/2 drops 4 turn 0 free 641256
+DIFF fish miss frame 4311 phase 0 age 60 x 36 rescue -1
+DIFF fish miss frame 4317 phase 0 age 233 x 20 rescue 0
+DIFF fish miss frame 4319 phase 0 age 235 x 20 rescue 0
+DIFF miss end counter 252 index 100
+DIFF spawn time 4320
+DIFF spawn counter 253 index 1 kind 0 lane 0
+DIFF fish frame 4325 phase 1 age 0 x 36 rescue -1
+DIFF fish frame 4330 phase 2 age 0 x 52 rescue 1
+DIFF spawn time 4348
+DIFF spawn counter 25 index 15 kind 2 lane 2
+DIFF spawn time 4363
+DIFF spawn counter 40 index 84 kind 0 lane 0
+DIFF spawn time 4391
+DIFF spawn counter 68 index 34 kind 2 lane 2
+DIFF scripted move frame 4447 from 1 by 1
+DIFF score frame 4474 counter 151 score 33
+DIFF score frame 4517 counter 194 score 34
+DIFF spawn time 4519
+DIFF spawn counter 196 index 242 kind 0 lane 0
+DIFF scripted move frame 4547 from 2 by -1
+DIFF scripted move frame 4557 from 1 by -1
+DIFF fish frame 4571 phase 3 age 0 x 68 rescue -1
+DIFF fish frame 4576 phase 4 age 0 x 84 rescue 2
+DIFF spawn time 4576
+DIFF spawn counter 253 index 119 kind 2 lane 2
+DIFF score frame 4603 counter 24 score 35
+DIFF score frame 4647 counter 68 score 36
+DIFF spawn time 4661
+DIFF spawn counter 82 index 208 kind 1 lane 1
+DIFF spawn time 4718
+DIFF spawn counter 139 index 157 kind 1 lane 0
+PERF gap 99/102 long 0 draw 1/2 drops 4 turn 0 free 640704
+DIFF score frame 4803 counter 224 score 37
+DIFF scripted move frame 4837 from 0 by 1
+DIFF fish frame 4843 phase 5 age 0 x 84 rescue 2
+DIFF spawn time 4846
+DIFF spawn counter 11 index 95 kind 0 lane 2
+DIFF score frame 4859 counter 24 score 38
+DIFF spawn time 4875
+DIFF spawn counter 40 index 228 kind 1 lane 0
+DIFF scripted move frame 4967 from 1 by -1
+DIFF score frame 4987 counter 152 score 39
+DIFF spawn time 4988
+DIFF spawn counter 153 index 35 kind 3 lane 2
+DIFF fish frame 5108 phase 5 age 226 x 84 rescue 2
+DIFF fish frame 5109 phase 5 age 227 x 84 rescue 2
+DIFF fish frame 5110 phase 5 age 228 x 84 rescue 2
+DIFF fish frame 5111 phase 5 age 229 x 84 rescue 2
+DIFF fish frame 5112 phase 5 age 230 x 84 rescue 2
+DIFF fish frame 5113 phase 5 age 231 x 84 rescue 2
+DIFF fish frame 5114 phase 5 age 232 x 84 rescue 2
+DIFF fish frame 5115 phase 5 age 233 x 84 rescue 2
+DIFF fish frame 5116 phase 5 age 234 x 84 rescue 2
+DIFF fish frame 5117 phase 5 age 233 x 84 rescue 2
+DIFF score frame 5146 counter 55 score 40
+DIFF miss time 5166
+DIFF miss start counter 75 index 175 kind 2 lane 2
+PERF gap 100/102 long 0 draw 0/2 drops 4 turn 0 free 641064
+DIFF miss end counter 73 index 177

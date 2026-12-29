@@ -441,7 +441,7 @@ class DriftView extends WatchUi.View {
             itemStates.add([item.lane, item.y, item.kind, item.age, item.state,
                             item.source]);
         }
-        savedRound = [20, hard, walking, false, boatLane, walkDirection,
+        savedRound = [21, hard, walking, false, boatLane, walkDirection,
                       score, misses, ticks, starsRun, itemStates,
                       nextBonus, pendingStar, spawnCooldown, ageFraction,
                       pendingBombs, bombCooldown, fishX, fishJumpTicks,
@@ -463,7 +463,8 @@ class DriftView extends WatchUi.View {
              savedRound[0] != 13 && savedRound[0] != 14 &&
              savedRound[0] != 15 && savedRound[0] != 16 &&
              savedRound[0] != 17 && savedRound[0] != 18 &&
-             savedRound[0] != 19 && savedRound[0] != 20)) { return; }
+             savedRound[0] != 19 && savedRound[0] != 20 &&
+             savedRound[0] != 21)) { return; }
         var savedVersion = savedRound[0];
         demoMode = false;
         simFrameRemainder = savedVersion >= 15 && savedRound.size() > 28 ?
@@ -526,6 +527,10 @@ class DriftView extends WatchUi.View {
             if (savedVersion >= 18 && savedRound[29].size() >= 11) {
                 fishMotion.setGateState(savedRound[29][9],
                                         savedRound[29][10]);
+            }
+            if (savedVersion >= 21 && savedRound[29].size() >= 13) {
+                fishMotion.setTimingState(savedRound[29][11],
+                                          savedRound[29][12]);
             }
             fishX = fishMotion.x();
         } else {
@@ -1173,7 +1178,7 @@ class DriftView extends WatchUi.View {
             item.age += frameRate;
             if (item.kind == 5 || item.kind == 6) {
                 if (item.state == 10) {
-                    item.y += hard ? 3 : 2;
+                    item.y += 2;
                     if (item.y >= 55) {
                         item.state = 11; item.age = 0;
                     }
@@ -1194,7 +1199,7 @@ class DriftView extends WatchUi.View {
                 continue;
             }
             if (item.kind >= 7 && item.kind <= 9) {
-                if (item.kind == 9) { item.y += hard ? 3 : 2; }
+                if (item.kind == 9) { item.y += 2; }
                 else { item.y = shotY(item); }
                 if (item.y >= 101) {
                     if (demoMode && item.kind == 8) {
@@ -1228,6 +1233,8 @@ class DriftView extends WatchUi.View {
                     if (fishCatches(item.lane)) {
                         item.age = item.age % 104;
                         fishJumpTicks = 0;
+                        fishMotion.beginBounce();
+                        fishX = fishMotion.x();
                     } else {
                         recordMiss(item.kind, item.lane);
                         item.state = 8; item.age = 0; item.y = 111;
@@ -1287,7 +1294,7 @@ class DriftView extends WatchUi.View {
                 item.age = 0;
             }
             if (item.kind == 4) {
-                item.y += hard ? 3 : 2;
+                item.y += 2;
             } else if (item.state == 2) {
                 item.y = fallY(item.kind, item.lane, item.source, item.age);
             }
@@ -1312,6 +1319,8 @@ class DriftView extends WatchUi.View {
                         item.y = fishBouncePath.y(0) +
                                  (item.kind == 1 ? -3 : (item.kind == 2 ? 1 : 0));
                         fishJumpTicks = 0;
+                        fishMotion.beginBounce();
+                        fishX = fishMotion.x();
                         continue;
                     }
                     recordMiss(item.kind, item.lane);
