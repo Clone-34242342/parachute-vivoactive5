@@ -1,8 +1,9 @@
-# Parachute v0.42 for vívoactive 5
+# Parachute v0.42 development build for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.42 release provides the installable PRG and a
-source ZIP. The original Game Boy ROM and the private Garmin developer key
+watch build. The GitHub v0.41 release remains the latest public build; v0.42
+is built locally and awaits a physical watch test and GitHub upload. The
+original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
 
@@ -40,7 +41,8 @@ Easy and Hard score, RNG, bonus-state, and active-object traces across 43,028
 frames through score 1,000. This covers that route, not normal input or miss
 branches. See `docs/mode_route_audit_v0.42.md`. The v0.42 build ran in the
 Garmin simulator without an IQ error; installation and timing on a physical
-watch are pending.
+watch are pending. [The coverage map](docs/rom_coverage_v0.42.md) separates
+these results from the unverified branches.
 
 ## v0.41 animation and cannon audit
 

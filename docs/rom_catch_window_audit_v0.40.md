@@ -20,9 +20,10 @@ begins at age 32, 128, or 224. A middle-depth Yoshi therefore has ages
 
 At 59.73 Game Boy frames per second, four frames span about 67 ms and two
 frames about 33 ms. Score-dependent two-age steps can compress those ranges
-in wall-clock frames. The Garmin app currently simulates and redraws on a
-100 ms timer. Its `onTap` callback also comes after a quick touch is
-released, per Garmin's [InputDelegate documentation](https://developer.garmin.com/connect-iq/api-docs/Toybox/WatchUi/InputDelegate.html).
+in wall-clock frames. At the time of this v0.40 audit, the Garmin app redrew
+on a 100 ms timer; v0.41 and later request 50 ms redraws while simulation
+remains tied to elapsed time. Its `onTap` callback also comes after a quick
+touch is released, per Garmin's [InputDelegate documentation](https://developer.garmin.com/connect-iq/api-docs/Toybox/WatchUi/InputDelegate.html).
 `onDrag` can move on an intermediate drag event, and physical buttons remain
 another control option. The ROM thresholds are correct in this sample, but
 the watch's input and display cadence can make an edge catch feel late.
