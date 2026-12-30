@@ -56,4 +56,19 @@ class SpawnHistory {
             bytes[i] = bytes[i] | mask[i];
         }
     }
+
+    function claimCannon() {
+        // Bank 36, 0x4FC1 checks the same four-byte occupancy map against
+        // the cannon mask at 0x6AD9, then reserves it before firing.
+        if ((bytes[1] & 124) != 0) { return false; }
+        bytes[1] = bytes[1] | 124;
+        return true;
+    }
+
+    function claimStar() {
+        // Bank 36 0x5E44 uses the star-shot mask at 0x6AE5.
+        if ((bytes[1] & 56) != 0) { return false; }
+        bytes[1] = bytes[1] | 56;
+        return true;
+    }
 }

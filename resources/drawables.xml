@@ -79,6 +79,7 @@
     <bitmap id="LakituTemplate8" filename="images/lakitu_template_8.png" />
     <bitmap id="Cannon0" filename="images/cannon0.png" />
     <bitmap id="Cannon1" filename="images/cannon1.png" />
+    <bitmap id="Cannon2" filename="images/cannon2.png" />
     <bitmap id="CannonToad" filename="images/cannontoad.png" />
     <bitmap id="Egg" filename="images/egg.png" />
     <bitmap id="EggOpen" filename="images/egg_open.png" />
@@ -280,6 +281,8 @@
     <bitmap id="Cannon0TurnR" filename="images/cannon0_turnr.png" />
     <bitmap id="Cannon1TurnL" filename="images/cannon1_turnl.png" />
     <bitmap id="Cannon1TurnR" filename="images/cannon1_turnr.png" />
+    <bitmap id="Cannon2TurnL" filename="images/cannon2_turnl.png" />
+    <bitmap id="Cannon2TurnR" filename="images/cannon2_turnr.png" />
     <bitmap id="CannonToadTurnL" filename="images/cannontoad_turnl.png" />
     <bitmap id="CannonToadTurnR" filename="images/cannontoad_turnr.png" />
     <bitmap id="EggTurnL" filename="images/egg_turnl.png" />

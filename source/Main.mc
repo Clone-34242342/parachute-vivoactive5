@@ -25,7 +25,8 @@ class FallingItem {
     var kind;
     var age;
     var state;
-    var source; // 0 right side of flying ship's route, 1 left side
+    var source; // 0 right ship, 1 left ship, 2 center ship for regular actors
+    var waitFrames;
 
     function initialize(newLane, newKind, newSource) {
         lane = newLane;
@@ -36,6 +37,7 @@ class FallingItem {
         state = newKind == 4 || newKind >= 7 ? 2 :
                 (newKind >= 5 ? 10 : 1);
         source = newSource;
+        waitFrames = 0;
     }
 }
 
@@ -66,6 +68,12 @@ class DriftView extends WatchUi.View {
     var nextBonus;
     var bonusKind;
     var bonusDelay;
+    var starSequenceStage;
+    var starSequenceWait;
+    var starShotsFired;
+    var deferredSpawnKind;
+    var deferredSpawnLane;
+    var deferredSpawnSide;
     var pendingStar;
     var pendingBombs;
     var bombCooldown;
@@ -127,6 +135,7 @@ class DriftView extends WatchUi.View {
     var romRandom;
     var spawnHistory;
     var cannonPath;
+    var cannonEntryPath;
     var fishBouncePath;
     var fallHeights;
     var fishMotion;
@@ -185,6 +194,10 @@ class DriftView extends WatchUi.View {
         nextBonus = 100;
         bonusKind = 0;
         bonusDelay = -1;
+        starSequenceStage = 0;
+        starSequenceWait = 0;
+        starShotsFired = 0;
+        deferredSpawnKind = -1;
         pendingStar = false;
         pendingBombs = 0;
         bombCooldown = 0;
@@ -221,6 +234,7 @@ class DriftView extends WatchUi.View {
         romRandom = new RomRandom();
         spawnHistory = new SpawnHistory();
         cannonPath = new CannonPath();
+        cannonEntryPath = new CannonEntryPath();
         fishBouncePath = new FishBouncePath();
         fallHeights = new FallHeights();
         fishMotion = new FishMotion();
@@ -312,7 +326,8 @@ class DriftView extends WatchUi.View {
             loadTurn(Rez.Drawables.MissSwimK2P1F1, Rez.Drawables.MissSwimK2P1F1TurnL, Rez.Drawables.MissSwimK2P1F1TurnR, turn)
         ];
         cannonBitmaps = [loadTurn(Rez.Drawables.Cannon0, Rez.Drawables.Cannon0TurnL, Rez.Drawables.Cannon0TurnR, turn),
-                         loadTurn(Rez.Drawables.Cannon1, Rez.Drawables.Cannon1TurnL, Rez.Drawables.Cannon1TurnR, turn)];
+                         loadTurn(Rez.Drawables.Cannon1, Rez.Drawables.Cannon1TurnL, Rez.Drawables.Cannon1TurnR, turn),
+                         loadTurn(Rez.Drawables.Cannon2, Rez.Drawables.Cannon2TurnL, Rez.Drawables.Cannon2TurnR, turn)];
         cannonToadBitmap = loadTurn(Rez.Drawables.CannonToad, Rez.Drawables.CannonToadTurnL, Rez.Drawables.CannonToadTurnR, turn);
         eggBitmap = loadTurn(Rez.Drawables.Egg, Rez.Drawables.EggTurnL, Rez.Drawables.EggTurnR, turn);
         eggOpenBitmap = loadTurn(Rez.Drawables.EggOpen, Rez.Drawables.EggOpenTurnL, Rez.Drawables.EggOpenTurnR, turn);
@@ -413,7 +428,7 @@ class DriftView extends WatchUi.View {
         if (missFrames >= 0) {
             missStartMs = System.getTimer() - floorInt(missFrames * 100000.0 / 5973.0);
         }
-        loopTimer.start(method(:onTick), 100, true);
+        loopTimer.start(method(:onTick), 50, true);
     }
 
     function onHide() {
@@ -439,16 +454,17 @@ class DriftView extends WatchUi.View {
         for (var i = 0; i < drops.size(); i += 1) {
             var item = drops[i];
             itemStates.add([item.lane, item.y, item.kind, item.age, item.state,
-                            item.source]);
+                            item.source, item.waitFrames]);
         }
-        savedRound = [21, hard, walking, false, boatLane, walkDirection,
+        savedRound = [25, hard, walking, false, boatLane, walkDirection,
                       score, misses, ticks, starsRun, itemStates,
                       nextBonus, pendingStar, spawnCooldown, ageFraction,
                       pendingBombs, bombCooldown, fishX, fishJumpTicks,
                       romRandom.index, romRandom.counter, lastSpawnLane,
                       spawnHistory.bytes, missFrames, bonusKind, bonusDelay,
                       missKinds, missLane, simFrameRemainder,
-                      fishMotion.state(), shipTransitionFrames, missFromCannon];
+                      fishMotion.state(), shipTransitionFrames, missFromCannon,
+                      starSequenceStage, starSequenceWait, starShotsFired];
         Storage.setValue("round", savedRound);
     }
 
@@ -464,7 +480,9 @@ class DriftView extends WatchUi.View {
              savedRound[0] != 15 && savedRound[0] != 16 &&
              savedRound[0] != 17 && savedRound[0] != 18 &&
              savedRound[0] != 19 && savedRound[0] != 20 &&
-             savedRound[0] != 21)) { return; }
+             savedRound[0] != 21 && savedRound[0] != 22 &&
+             savedRound[0] != 23 && savedRound[0] != 24 &&
+             savedRound[0] != 25)) { return; }
         var savedVersion = savedRound[0];
         demoMode = false;
         simFrameRemainder = savedVersion >= 15 && savedRound.size() > 28 ?
@@ -492,6 +510,12 @@ class DriftView extends WatchUi.View {
                     savedRound[24] : 0;
         bonusDelay = savedVersion >= 13 && savedRound.size() > 25 ?
                      savedRound[25] : -1;
+        starSequenceStage = savedVersion >= 23 && savedRound.size() > 32 ?
+                            savedRound[32] : 0;
+        starSequenceWait = savedVersion >= 23 && savedRound.size() > 33 ?
+                           savedRound[33] : 0;
+        starShotsFired = savedVersion >= 24 && savedRound.size() > 34 ?
+                         savedRound[34] : (starSequenceStage != 0 ? 1 : 0);
         pendingStar = savedVersion >= 3 && savedRound.size() > 12 ?
                       savedRound[12] : false;
         spawnCooldown = savedVersion >= 4 && savedRound.size() > 13 ?
@@ -538,6 +562,9 @@ class DriftView extends WatchUi.View {
         }
         fishJumpTicks = savedVersion >= 7 && savedRound.size() > 18 ?
                         savedRound[18] : -1;
+        if (savedVersion < 25 && fishJumpTicks >= 0) {
+            fishJumpTicks *= 6;
+        }
         missFrames = savedVersion >= 12 && savedRound.size() > 23 ?
                      savedRound[23] : -1;
         if (savedVersion >= 9 && savedRound.size() > 20) {
@@ -562,6 +589,12 @@ class DriftView extends WatchUi.View {
                     item.state = 2;
                 } else if (state.size() >= 5) {
                     item.state = state[4];
+                }
+                if (savedVersion >= 22 && state.size() >= 7) {
+                    item.waitFrames = state[6];
+                } else if (item.state == 4) {
+                    // Older saves contain only the age-unit estimate.
+                    item.waitFrames = floorInt(item.age * 64.0 / speedStep());
                 }
                 drops.add(item);
                 if (savedVersion < 12 && item.state == 8) {
@@ -601,6 +634,10 @@ class DriftView extends WatchUi.View {
         nextBonus = 100;
         bonusKind = 0;
         bonusDelay = -1;
+        starSequenceStage = 0;
+        starSequenceWait = 0;
+        starShotsFired = 0;
+        deferredSpawnKind = -1;
         pendingStar = false;
         pendingBombs = 0;
         bombCooldown = 0;
@@ -864,6 +901,9 @@ class DriftView extends WatchUi.View {
     }
 
     function spawnLimit(kind, lane, source) {
+        // C2DE side 1 is the center ship. Its launch distance differs from
+        // either edge ship: Toad takes 80 age units, Yoshi/DK Jr. take 96.
+        if (source == 2) { return kind == 0 ? 80 : 96; }
         // Cannon Toad always targets the right lane. The ROM takes 112 age
         // units from the right ship and 80 from the left ship.
         if (kind == 3) { return source == 0 ? 112 : 80; }
@@ -876,6 +916,7 @@ class DriftView extends WatchUi.View {
 
     function catchAge(kind, lane, source) {
         if (kind == 3) { return 999; }
+        if (source == 2 && kind == 1) { return 141; }
         var depthLane = source == 0 ? lane : 2 - lane;
         if (kind == 0 || (kind == 1 && depthLane == 0)) { return 223; }
         if (kind == 1 && depthLane == 1) { return 125; }
@@ -884,6 +925,7 @@ class DriftView extends WatchUi.View {
 
     function waterAge(kind, lane, source) {
         if (kind == 3) { return 999; }
+        if (source == 2 && kind == 1) { return 144; }
         var depthLane = source == 0 ? lane : 2 - lane;
         if (kind == 0 || (kind == 1 && depthLane == 0)) { return 224; }
         if (kind == 1 && depthLane == 1) { return 128; }
@@ -920,11 +962,22 @@ class DriftView extends WatchUi.View {
                    (roll < thresholds[0] + thresholds[1] + thresholds[2] ?
                     3 : 0));
         if (kind == 3) {
+            // C319 bit 0 blocks another cannon Toad while one is queued.
+            if (starSequenceStage != 0) { return; }
+            for (var queued = 0; queued < drops.size(); queued += 1) {
+                var existing = drops[queued];
+                if (existing.kind == 3 && existing.state <= 4) { return; }
+            }
             if (activeSpawnCount() == 0) { lane = 2; }
             else if (lane != 2) { return; }
         }
         var side = shipSide();
-        if (!spawnHistory.permits(kind, side, lane)) { return; }
+        if (!spawnHistory.permits(kind, side, lane)) {
+            deferredSpawnKind = kind;
+            deferredSpawnLane = lane;
+            deferredSpawnSide = side;
+            return;
+        }
         var source = shipSource();
         var launched = new FallingItem(lane, kind, source);
         // The ROM launch frame shows state 1, age 0; age advances next frame.
@@ -971,7 +1024,14 @@ class DriftView extends WatchUi.View {
         return romParameters.caps[parameterIndex()];
     }
 
+    function starShotGoal() {
+        if (score >= 1000) { return 7; }
+        var hundreds = floorInt(score / 100) % 10;
+        return hundreds > 7 ? 7 : hundreds;
+    }
+
     function spawnBonus() {
+        starShotsFired = 0;
         if (bonusKind == 6) {
             var heartLane = romRandom.lane();
             for (var ball = 0; ball < 3; ball += 1) {
@@ -979,11 +1039,15 @@ class DriftView extends WatchUi.View {
                           ball == heartLane ? 1 : 0));
             }
         } else {
-            var starLane = romRandom.lane();
-            var booLane = (starLane + 1 + romRandom.sample() % 2) % 3;
+            // Bank 36 5CB2/5D77: one random byte chooses a three-lane
+            // permutation. Each two-bit field is plain, star, or Boo.
+            var pattern = [36, 24, 33, 9, 18, 6, 33, 24]
+                          [romRandom.sample() & 7];
             for (var lane = 0; lane < 3; lane += 1) {
-                var content = lane == starLane ? 1 :
-                              (lane == booLane ? 2 : 0);
+                var romContent = (pattern >> (lane * 2)) & 3;
+                // ROM 6 fires the star; 7 is plain; 8 vanishes at launch.
+                var content = romContent == 0 ? 1 :
+                              (romContent == 1 ? 0 : 2);
                 drops.add(new FallingItem(lane, 5, content));
             }
         }
@@ -993,7 +1057,8 @@ class DriftView extends WatchUi.View {
     }
 
     function shipSource() {
-        return shipSide() == 0 ? 1 : 0;
+        var side = shipSide();
+        return side == 1 ? 2 : (side == 0 ? 1 : 0);
     }
 
     function shipSide() {
@@ -1110,16 +1175,16 @@ class DriftView extends WatchUi.View {
         var elapsedMs = lastTickMs - lastSimMs;
         lastSimMs = lastTickMs;
         if (elapsedMs < 0 || elapsedMs > 10000) { elapsedMs = 100; }
-        // Game Boy frames run at about 59.73 Hz. Rendering remains on the
-        // watch's 100 ms timer; skipped callbacks still advance game time.
+        // Game Boy frames run at about 59.73 Hz; the 50 ms draw timer
+        // follows them while elapsed time preserves simulation speed.
         var frameUnits = simFrameRemainder + elapsedMs * 5973;
         var frameCount = floorInt(frameUnits / 100000) + missCarryFrames;
         missCarryFrames = 0;
         simFrameRemainder = frameUnits % 100000;
         ticks += 1;
         if (fishJumpTicks >= 0) {
-            fishJumpTicks += 1;
-            if (fishJumpTicks >= 7) { fishJumpTicks = -1; }
+            fishJumpTicks += frameCount;
+            if (fishJumpTicks >= 42) { fishJumpTicks = -1; }
         }
         if (missFrames >= 0) {
             advanceMiss();
@@ -1130,6 +1195,29 @@ class DriftView extends WatchUi.View {
         // the integer carry from C282 + C283 on each emulated frame.
         for (var frame = 0; frame < frameCount; frame += 1) {
             romRandom.tickFrames(1);
+            deferredSpawnKind = -1;
+            if (starSequenceStage == 1) {
+                starSequenceWait -= 1;
+                if (starSequenceWait < 0) { starSequenceStage = 2; }
+            } else if (starSequenceStage == 2) {
+                if ((romRandom.sample() & 7) != 0) {
+                    starSequenceStage = 3;
+                    starSequenceWait = 32;
+                }
+            } else if (starSequenceStage == 3) {
+                var shotActive = false;
+                for (var shotIndex = 0; shotIndex < drops.size(); shotIndex += 1) {
+                    if (drops[shotIndex].kind == 7 &&
+                        (drops[shotIndex].state == 5 || drops[shotIndex].state == 6)) {
+                        shotActive = true;
+                        break;
+                    }
+                }
+                if (!shotActive) {
+                    if (starSequenceWait > 0) { starSequenceWait -= 1; }
+                    else { starSequenceStage = 4; }
+                }
+            }
             fishMotion.advance();
             fishX = fishMotion.x();
             ageFraction += speedStep();
@@ -1138,13 +1226,35 @@ class DriftView extends WatchUi.View {
                 ageFraction -= 64;
                 frameRate += 1;
             }
+            if (starSequenceStage == 4) {
+                var repeatStar = new FallingItem(0, 7, 3);
+                repeatStar.state = 4;
+                repeatStar.waitFrames = 17;
+                drops.add(repeatStar);
+                starSequenceStage = 5;
+            }
             // The ROM samples its random table each frame during the latter
             // part of a cannon wait, before the regular spawn selection.
             for (var waitingIndex = 0; waitingIndex < drops.size(); waitingIndex += 1) {
                 var cannonWaiting = drops[waitingIndex];
-                if (cannonWaiting.state == 4 &&
-                    cannonWaiting.age + frameRate >= 53) {
-                    romRandom.sample();
+                if (cannonWaiting.state == 4 && cannonWaiting.kind != 7 &&
+                    cannonWaiting.waitFrames + 1 >=
+                    (cannonWaiting.kind == 7 ? 18 : 51)) {
+                    var cannonLane = romRandom.lane();
+                    var spaceAvailable = cannonWaiting.kind == 7 ?
+                                         spawnHistory.claimStar() :
+                                         spawnHistory.claimCannon();
+                    if (spaceAvailable) {
+                        if (cannonWaiting.kind == 7) {
+                            starSequenceStage = 1;
+                            starSequenceWait = 16;
+                            starShotsFired += 1;
+                        }
+                        cannonWaiting.lane = cannonLane;
+                        cannonWaiting.state = 5;
+                        cannonWaiting.age = cannonWaiting.kind == 7 ?
+                                            -frameRate : 0;
+                    }
                 }
             }
             var spawnCooldownBeforeFrame = spawnCooldown;
@@ -1164,6 +1274,21 @@ class DriftView extends WatchUi.View {
                     }
                 }
             }
+            for (var repeatIndex = 0; repeatIndex < drops.size(); repeatIndex += 1) {
+                var repeatWaiting = drops[repeatIndex];
+                if (repeatWaiting.kind == 7 && repeatWaiting.state == 4 &&
+                    repeatWaiting.waitFrames + 1 >= 18) {
+                    var repeatLane = romRandom.lane();
+                    if (spawnHistory.claimStar()) {
+                        repeatWaiting.lane = repeatLane;
+                        repeatWaiting.state = 5;
+                        repeatWaiting.age = -frameRate;
+                        starSequenceStage = 1;
+                        starSequenceWait = 16;
+                        starShotsFired += 1;
+                    }
+                }
+            }
         if (shipTransitionFrames > 0) { shipTransitionFrames -= 1; }
         if (bombCooldown > 0) { bombCooldown -= 1; }
         if (pendingBombs > 0 && bombCooldown <= 0 && drops.size() < 8) {
@@ -1178,23 +1303,58 @@ class DriftView extends WatchUi.View {
             item.age += frameRate;
             if (item.kind == 5 || item.kind == 6) {
                 if (item.state == 10) {
-                    item.y += 2;
-                    if (item.y >= 55) {
+                    item.y = 12 + floorInt(item.age * 72.0 / 128.0);
+                    if (item.age >= 128) {
+                        if (item.source == 2) {
+                            drops.remove(item);
+                            continue;
+                        }
                         item.state = 11; item.age = 0;
                     }
-                } else if (item.age >= 55) {
-                    if (item.kind == 5 && item.source == 1) {
-                        item.kind = 7; item.state = 2; item.age = 0;
-                    } else if (item.kind == 6 && item.source == 1) {
-                        item.kind = 9; item.state = 2; item.age = 0;
-                    } else {
-                        if (item.kind == 5 && item.source == 2) {
-                            pendingBombs = floorInt(score / 100.0);
-                            if (pendingBombs > 7) { pendingBombs = 7; }
-                            bombCooldown = 4;
+                } else {
+                    item.y = 84 + floorInt(item.age * 20.0 / 128.0);
+                    if (item.age >= (item.kind == 5 ? 106 : 126) &&
+                        item.source == 1 &&
+                        (demoMode || item.lane == boatLane)) {
+                        if (demoMode) { boatLane = item.lane; }
+                        if (item.kind == 5) {
+                            item.kind = 7; item.state = 4; item.age = 0;
+                            item.waitFrames = 0;
+                        } else {
+                            item.kind = 9; item.state = 2; item.age = 0;
+                            item.y = 55;
                         }
+                        continue;
+                    }
+                    if (item.age >= 128) {
                         drops.remove(item);
                     }
+                }
+                continue;
+            }
+            if (item.state == 4) {
+                item.waitFrames += 1;
+                continue;
+            }
+            if (item.kind == 7 && item.state == 5) {
+                item.y = cannonPath.risingY(item.age);
+                if (item.age >= 96) { item.state = 6; item.age = 0; }
+                continue;
+            }
+            if (item.kind == 7 && item.state == 6) {
+                item.y = cannonPath.fallingY(item.age);
+                if (item.age >= 84 &&
+                    (demoMode || item.lane == boatLane)) {
+                    if (demoMode) { boatLane = item.lane; }
+                    score += 5; recordScore(); vibrateCatch();
+                    drops.remove(item);
+                    if (starShotsFired >= starShotGoal()) {
+                        starSequenceStage = 0;
+                    } else {
+                        starSequenceWait = 31;
+                    }
+                } else if (item.age >= 101) {
+                    drops.remove(item);
                 }
                 continue;
             }
@@ -1253,19 +1413,18 @@ class DriftView extends WatchUi.View {
                 continue;
             }
             if (item.state == 3) {
-                if (item.age >= 113) { item.state = 4; item.age = 0; }
+                if (item.age >= 112) {
+                    item.state = 4; item.age = 0; item.waitFrames = 0;
+                }
                 continue;
             }
             if (item.state == 4) {
-                if (item.age >= 193) {
-                    item.lane = romRandom.lane();
-                    item.state = 5; item.age = 0;
-                }
+                item.waitFrames += 1;
                 continue;
             }
             if (item.state == 5) {
                 item.y = cannonPath.risingY(item.age);
-                if (item.age >= 95) { item.state = 6; item.age = 0; }
+                if (item.age >= 96) { item.state = 6; item.age = 0; }
                 continue;
             }
             if (item.state == 6) {
@@ -1342,6 +1501,15 @@ class DriftView extends WatchUi.View {
             // timer subtraction. Keep C274's pre-frame value across the
             // water sequence instead of restarting every branch at zero.
             spawnCooldown = spawnCooldownBeforeFrame;
+        }
+        if (deferredSpawnKind >= 0 && shipSide() != deferredSpawnSide &&
+            spawnHistory.permits(deferredSpawnKind, shipSide(), deferredSpawnLane)) {
+            var deferred = new FallingItem(deferredSpawnLane,
+                                           deferredSpawnKind, shipSource());
+            deferred.age = 0;
+            drops.add(deferred);
+            spawnHistory.mark(deferredSpawnKind, shipSide(), deferredSpawnLane);
+            lastSpawnLane = deferredSpawnLane;
         }
         if (retryAfterCatch && missFrames < 0 && activeLimit() > priorCap &&
             activeSpawnCount() < activeLimit()) {
@@ -1599,8 +1767,8 @@ class DriftView extends WatchUi.View {
         var fishY = fishMotion.y() * 2;
         if (fishMotion.crossing()) { fishFrame = 2; }
         if (fishJumpTicks >= 0) {
-            fishFrame = fishJumpTicks < 2 ? 2 :
-                        (fishJumpTicks < 5 ? 3 : 4);
+            fishFrame = fishJumpTicks < 12 ? 2 :
+                        (fishJumpTicks < 30 ? 3 : 4);
             fishY = fishFrame == 2 ? 216 :
                     (fishFrame == 3 ? 232 : 264);
         }
@@ -1610,6 +1778,7 @@ class DriftView extends WatchUi.View {
         }
         for (var i = 0; i < drops.size(); i += 1) {
             var item = drops[i];
+            if (item.state == 4) { continue; }
             if (item.kind == 5 || item.kind == 6) {
                 var bonusArt = item.kind == 5 ?
                                (item.state == 10 ? eggBitmap : eggOpenBitmap) :
@@ -1617,7 +1786,11 @@ class DriftView extends WatchUi.View {
                 paint(dc,left + (16 + item.lane * 32) * 2,
                               top + item.y * 2, bonusArt);
             } else if (item.kind == 7) {
-                paint(dc,left + shotX(item) * 2,
+                var bonusX = item.state == 5 ?
+                             cannonPath.risingX(item.lane, item.age) :
+                             (item.state == 6 ? 20 + item.lane * 32 :
+                              shotX(item));
+                paint(dc,left + bonusX * 2,
                               top + item.y * 2, starBitmap);
             } else if (item.kind == 8) {
                 paint(dc,left + shotX(item) * 2,
@@ -1633,15 +1806,22 @@ class DriftView extends WatchUi.View {
                               (rescueKind == 2 ? 2 : 0),
                           top + item.y * 2, bounceBitmaps[rescueKind]);
             } else if (item.state == 3) {
-                paint(dc,left + 244, top + 150,
-                              cannonBitmaps[item.age < 24 ? 0 : 1]);
-                if (item.age < 24) {
-                    paint(dc,left + 240, top + 144, cannonToadBitmap);
-                }
+                var entryPose = cannonEntryPath.pose(item.age);
+                var entryArt = entryPose == 3 ?
+                               auditedArt.fallBitmap(0, 0) :
+                               toadFallBitmaps[entryPose];
+                paint(dc,left + cannonEntryPath.x(item.age) * 2,
+                          top + cannonEntryPath.y(item.age) * 2, entryArt);
             } else if (item.state == 5) {
-                if (item.age < 24) {
-                    paint(dc,left + 244, top + 150,
-                              cannonBitmaps[item.age < 8 ? 0 : 1]);
+                if (item.age < 29) {
+                    var sparkPhase = item.age < 11 ? 0 :
+                                     (item.age < 20 ? 1 : 2);
+                    var sparkX = sparkPhase == 0 ? 125 :
+                                 (sparkPhase == 1 ? 122 : 120);
+                    var sparkY = sparkPhase == 0 ? 78 :
+                                 (sparkPhase == 1 ? 75 : 73);
+                    paint(dc,left + sparkX * 2, top + sparkY * 2,
+                              cannonBitmaps[sparkPhase]);
                 }
                 paint(dc,left + cannonPath.risingX(item.lane, item.age) * 2,
                               top + cannonPath.risingY(item.age) * 2,
@@ -1661,7 +1841,8 @@ class DriftView extends WatchUi.View {
                 var spawnFrame = stageFrame(item.age,
                                              spawnLimit(item.kind, item.lane,
                                                         item.source), 8);
-                var startX = item.source == 0 ? 104 : 8;
+                var startX = item.source == 0 ? 104 :
+                             (item.source == 2 ? 56 + item.lane * 8 : 8);
                 var endX = 16 + item.lane * 32;
                 var spawnX = floorInt(startX +
                              (endX - startX) * spawnFrame / 7.0);

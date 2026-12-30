@@ -1,7 +1,7 @@
-# Parachute v0.40 for vívoactive 5
+# Parachute v0.41 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.40 release provides the installable PRG and a
+watch build. The GitHub v0.41 release provides the installable PRG and a
 source ZIP. The original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
@@ -23,6 +23,20 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.41 animation and cannon audit
+
+The game now requests a redraw every 50 ms. The simulator delivered roughly
+20 redraws per second, compared with roughly 10 in v0.40, with 0–2 ms draw
+times in the measured run. Simulation still advances from elapsed time at the
+ROM's approximate 59.73 Hz rate. The cannon-entry Toad now follows measured
+ROM positions and poses, and the cannon spark uses three measured frames at
+their matching positions and times. A corrected startup offset in the local
+side-by-side test tool produced matching score and RNG counter through score
+136 of the recorded controller replay. See
+`docs/animation_audit_v0.41.md` for limits and details. The build was copied
+to the watch over USB; real-device animation and battery timing still need
+observation after disconnecting it.
 
 ## v0.40 fish timing and collision audit
 
