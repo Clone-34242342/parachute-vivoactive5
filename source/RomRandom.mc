@@ -23,8 +23,13 @@ class RomRandom {
         reseed();
     }
     function reseed() {
-        index = Math.rand() % 256;
-        counter = Math.rand() % 256;
+        // The ROM's menu advances FF9C and C0A8 together each frame.
+        // Sampling a random menu phase preserves their paired sequence;
+        // choosing the two bytes independently overproduced two-Toad starts.
+        // 121/29 is the measured base pair in the supplied ROM fixture.
+        index = 121;
+        counter = 29;
+        tickFrames(Math.rand() % 256);
     }
     function setState(newIndex, newCounter) {
         index = newIndex % 256;

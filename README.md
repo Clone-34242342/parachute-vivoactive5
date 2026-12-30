@@ -1,7 +1,7 @@
-# Parachute v0.41 for vívoactive 5
+# Parachute v0.42 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.41 release provides the installable PRG and a
+watch build. The GitHub v0.42 release provides the installable PRG and a
 source ZIP. The original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
@@ -23,6 +23,24 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.42 opening and mode audit
+
+The original ROM's menu advances its two RNG bytes together. The watch now
+chooses a random phase on that measured sequence. In 256 delayed menu starts
+per mode, the ROM began with two ordinary Toad spawns 69 times; the previous
+watch seed generator predicted 99 such starts in a 256-seed simulator sample.
+Given matching RNG states, an independent replay of the watch's opening rules
+matched the first two ROM spawn decisions in all 256 Easy and all 256 Hard
+samples. See
+`docs/opening_rng_audit_v0.42.md` and `tests/data/opening_menu_delay_{easy,hard}.csv`.
+
+An altered automatic-catch ROM route with the same RNG seed produced identical
+Easy and Hard score, RNG, bonus-state, and active-object traces across 43,028
+frames through score 1,000. This covers that route, not normal input or miss
+branches. See `docs/mode_route_audit_v0.42.md`. The v0.42 build ran in the
+Garmin simulator without an IQ error; installation and timing on a physical
+watch are pending.
 
 ## v0.41 animation and cannon audit
 
