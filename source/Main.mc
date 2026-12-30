@@ -62,6 +62,9 @@ class DriftView extends WatchUi.View {
     var missKinds;
     var missLane;
     var missFromCannon;
+    var missCannonRetry;
+    var missCannonLane;
+    var missCannonSource;
     var ticks;
     var starsRun;
     var starsTotal;
@@ -189,6 +192,9 @@ class DriftView extends WatchUi.View {
         missKinds = [];
         missLane = 1;
         missFromCannon = false;
+        missCannonRetry = false;
+        missCannonLane = 2;
+        missCannonSource = 1;
         ticks = 0;
         starsRun = 0;
         nextBonus = 100;
@@ -456,7 +462,7 @@ class DriftView extends WatchUi.View {
             itemStates.add([item.lane, item.y, item.kind, item.age, item.state,
                             item.source, item.waitFrames]);
         }
-        savedRound = [25, hard, walking, false, boatLane, walkDirection,
+        savedRound = [27, hard, walking, false, boatLane, walkDirection,
                       score, misses, ticks, starsRun, itemStates,
                       nextBonus, pendingStar, spawnCooldown, ageFraction,
                       pendingBombs, bombCooldown, fishX, fishJumpTicks,
@@ -464,7 +470,8 @@ class DriftView extends WatchUi.View {
                       spawnHistory.bytes, missFrames, bonusKind, bonusDelay,
                       missKinds, missLane, simFrameRemainder,
                       fishMotion.state(), shipTransitionFrames, missFromCannon,
-                      starSequenceStage, starSequenceWait, starShotsFired];
+                      starSequenceStage, starSequenceWait, starShotsFired,
+                      missCannonRetry, missCannonLane, missCannonSource];
         Storage.setValue("round", savedRound);
     }
 
@@ -482,7 +489,8 @@ class DriftView extends WatchUi.View {
              savedRound[0] != 19 && savedRound[0] != 20 &&
              savedRound[0] != 21 && savedRound[0] != 22 &&
              savedRound[0] != 23 && savedRound[0] != 24 &&
-             savedRound[0] != 25)) { return; }
+             savedRound[0] != 25 && savedRound[0] != 26 &&
+             savedRound[0] != 27)) { return; }
         var savedVersion = savedRound[0];
         demoMode = false;
         simFrameRemainder = savedVersion >= 15 && savedRound.size() > 28 ?
@@ -503,6 +511,12 @@ class DriftView extends WatchUi.View {
                    savedRound[27] : 1;
         missFromCannon = savedVersion >= 20 && savedRound.size() > 31 ?
                          savedRound[31] : false;
+        missCannonRetry = savedVersion >= 26 && savedRound.size() > 35 ?
+                          savedRound[35] : false;
+        missCannonLane = savedVersion >= 27 && savedRound.size() > 36 ?
+                         savedRound[36] : 2;
+        missCannonSource = savedVersion >= 27 && savedRound.size() > 37 ?
+                           savedRound[37] : 1;
         ticks = savedRound[8];
         starsRun = savedRound[9];
         nextBonus = savedVersion >= 3 && savedRound.size() > 11 ? savedRound[11] : 100;
@@ -629,6 +643,9 @@ class DriftView extends WatchUi.View {
         missKinds = [];
         missLane = 1;
         missFromCannon = false;
+        missCannonRetry = false;
+        missCannonLane = 2;
+        missCannonSource = 1;
         ticks = 0;
         starsRun = 0;
         nextBonus = 100;
@@ -1105,6 +1122,19 @@ class DriftView extends WatchUi.View {
         missKinds.add(kind >= 0 && kind <= 2 ? kind : 0);
         missLane = lane;
         missFromCannon = kind == 3;
+        // ROM bank 36 caller 4FC4 keeps choosing a cannon lane throughout
+        // this water reaction, even after the visible objects are cleared.
+        missCannonRetry = false;
+        for (var pending = 0; pending < drops.size(); pending += 1) {
+            var candidate = drops[pending];
+            if (candidate.kind == 3 && candidate.state == 4 &&
+                candidate.waitFrames >= 50) {
+                missCannonRetry = true;
+                missCannonLane = candidate.lane;
+                missCannonSource = candidate.source;
+                break;
+            }
+        }
     }
 
     function healMiss() {
@@ -1137,13 +1167,13 @@ class DriftView extends WatchUi.View {
         for (var missFrame = previous + 1;
              missFrame <= missFrames; missFrame += 1) {
             romRandom.tickFrames(1);
+            if (missCannonRetry) { romRandom.lane(); }
             if (missFrame >= 58) { continue; }
             for (var queued = 0; queued < drops.size(); queued += 1) {
                 var waiting = drops[queued];
                 if (waiting.state != 4) { continue; }
                 waiting.age += 1;
                 if (waiting.age >= 50) {
-                    waiting.lane = romRandom.lane();
                     waiting.state = 5;
                     waiting.age = 0;
                 }
@@ -1164,6 +1194,13 @@ class DriftView extends WatchUi.View {
         if (missFrames >= missDuration()) {
             drops = [];
             spawnHistory.reset();
+            if (missCannonRetry && misses < 3) {
+                var retryCannon = new FallingItem(missCannonLane, 3,
+                                                  missCannonSource);
+                retryCannon.state = 4;
+                retryCannon.waitFrames = 50;
+                drops.add(retryCannon);
+            }
             missFrames = -1;
             if (misses >= 3) { screenState = 2; clearRound(); }
         }

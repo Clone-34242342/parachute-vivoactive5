@@ -23,9 +23,12 @@ names.
 The measured catch windows for some characters are only two to four Game Boy
 frames ([catch audit](rom_catch_window_audit_v0.40.md)). A same-direction
 relay is therefore insufficient evidence that the two games received the
-same effective input. The score-136 divergence remains **unattributed**.
+same effective input. A later deterministic watch replay with the same
+controller route reproduced the score-136 divergence without desktop input
+delivery. ROM hooks then identified a pending cannon shot whose lane choice
+continued through the miss. The corrected model matches that route through
+its final miss at score 141. See [cannon miss RNG audit](cannon_miss_rng_audit.md).
 
-The next comparison harness needs to log the actual delivery frame of each
-input, keep the ROM and watch model on a shared logical frame schedule, and
-separate deterministic game-rule replays from the live controller-latency
-test. Only then should a first score or object mismatch drive a gameplay fix.
+For further live controller comparisons, log the actual delivery frame of
+each input and keep both games on a shared logical frame schedule. Use the
+deterministic route when attributing a gameplay difference.

@@ -1,7 +1,7 @@
-# Parachute v0.42 development build for vívoactive 5
+# Parachute v0.43 development build for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.41 release remains the latest public build; v0.42
+watch build. The GitHub v0.41 release remains the latest public build; v0.43
 is built locally and awaits a physical watch test and GitHub upload. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
@@ -25,6 +25,17 @@ lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
 
+## v0.43 cannon retry after a miss
+
+The ROM keeps a queued cannon shot active during a water reaction. Its cannon
+routine chooses a random lane on every reaction frame, then launches the shot
+on the first active frame after recovery. The watch model now carries that
+pending shot through the miss and stores it in the saved round. A deterministic
+simulator replay matched all 140 ROM score and miss onset events through the
+third miss at score 141; the previous model diverged at score 136. See
+`docs/cannon_miss_rng_audit.md`. This route does not cover other seeds or
+longer games. The v0.43 build has not been installed on the physical watch.
+
 ## v0.42 opening and mode audit
 
 The original ROM's menu advances its two RNG bytes together. The watch now
@@ -43,8 +54,9 @@ branches. See `docs/mode_route_audit_v0.42.md`. The v0.42 build ran in the
 Garmin simulator without an IQ error; installation and timing on a physical
 watch are pending. [The coverage map](docs/rom_coverage_v0.42.md) separates
 these results from the unverified branches. The
-[input relay audit](docs/input_relay_audit_v0.42.md) explains why the later
-normal-play difference cannot yet be assigned to a game rule.
+[input relay audit](docs/input_relay_audit_v0.42.md) records the earlier
+desktop controller timing issue; the deterministic replay above isolated a
+separate game-rule difference.
 
 ## v0.41 animation and cannon audit
 

@@ -1,0 +1,318 @@
+INPUT tap x 196 y 199 state 0 buttons false flick false
+INTERACTIVE TEST START
+INTERACTIVE score frame 142 counter 171 index 139 score 1
+INTERACTIVE score frame 368 counter 141 index 249 score 2
+INTERACTIVE score frame 496 counter 13 index 185 score 3
+PERF gap 99/102 long 0 draw 0/2 drops 2 turn 0 free 636032
+INTERACTIVE score frame 670 counter 187 index 251 score 4
+INTERACTIVE score frame 720 counter 237 index 169 score 5
+INTERACTIVE score frame 1040 counter 45 index 153 score 6
+INTERACTIVE score frame 1152 counter 157 index 89 score 7
+PERF gap 100/102 long 0 draw 0/2 drops 3 turn 0 free 635824
+INTERACTIVE score frame 1280 counter 29 index 201 score 8
+INTERACTIVE score frame 1376 counter 125 index 201 score 9
+INTERACTIVE score frame 1488 counter 237 index 25 score 10
+INTERACTIVE score frame 1584 counter 77 index 217 score 11
+INTERACTIVE score frame 1680 counter 173 index 169 score 12
+INTERACTIVE score frame 1758 counter 251 index 107 score 13
+PERF gap 100/105 long 0 draw 0/2 drops 3 turn 0 free 635856
+INTERACTIVE score frame 1840 counter 77 index 105 score 14
+INTERACTIVE score frame 1984 counter 221 index 185 score 15
+INTERACTIVE score frame 2165 counter 146 index 40 score 16
+INTERACTIVE score frame 2256 counter 237 index 123 score 17
+INTERACTIVE score frame 2331 counter 56 index 104 score 18
+PERF gap 100/110 long 0 draw 1/3 drops 4 turn 0 free 635448
+INTERACTIVE score frame 2434 counter 159 index 209 score 19
+INTERACTIVE score frame 2558 counter 27 index 163 score 20
+INTERACTIVE score frame 2647 counter 116 index 232 score 21
+INTERACTIVE score frame 2698 counter 167 index 55 score 22
+INTERACTIVE score frame 2752 counter 221 index 87 score 23
+INTERACTIVE score frame 2948 counter 161 index 155 score 24
+PERF gap 100/102 long 0 draw 0/2 drops 4 turn 0 free 635632
+INTERACTIVE score frame 2994 counter 207 index 233 score 25
+INTERACTIVE score frame 3069 counter 26 index 172 score 26
+INTERACTIVE score frame 3158 counter 115 index 9 score 27
+INTERACTIVE score frame 3295 counter 252 index 12 score 28
+INTERACTIVE score frame 3355 counter 56 index 128 score 29
+INTERACTIVE score frame 3506 counter 207 index 207 score 30
+PERF gap 100/102 long 0 draw 0/3 drops 4 turn 0 free 635416
+INTERACTIVE score frame 3605 counter 50 index 242 score 31
+INTERACTIVE score frame 3648 counter 93 index 193 score 32
+INTERACTIVE score frame 3745 counter 190 index 240 score 33
+INTERACTIVE score frame 3775 counter 220 index 64 score 34
+INTERACTIVE score frame 3817 counter 6 index 228 score 35
+INTERACTIVE score frame 3875 counter 64 index 188 score 36
+INTERACTIVE score frame 3959 counter 148 index 158 score 37
+INTERACTIVE score frame 4001 counter 190 index 110 score 38
+INTERACTIVE score frame 4048 counter 237 index 137 score 39
+INTERACTIVE score frame 4102 counter 35 index 149 score 40
+INTERACTIVE score frame 4150 counter 83 index 99 score 41
+PERF gap 100/102 long 0 draw 0/2 drops 5 turn 0 free 635584
+INTERACTIVE score frame 4245 counter 178 index 30 score 42
+INTERACTIVE score frame 4273 counter 206 index 238 score 43
+INTERACTIVE score frame 4343 counter 20 index 190 score 44
+INTERACTIVE score frame 4416 counter 93 index 121 score 45
+INTERACTIVE score frame 4486 counter 163 index 123 score 46
+INTERACTIVE score frame 4566 counter 243 index 245 score 47
+INTERACTIVE score frame 4637 counter 58 index 22 score 48
+INTERACTIVE score frame 4763 counter 184 index 192 score 49
+PERF gap 99/105 long 0 draw 1/3 drops 5 turn 0 free 635400
+INTERACTIVE score frame 4803 counter 224 index 82 score 50
+INTERACTIVE score frame 4845 counter 10 index 24 score 51
+INTERACTIVE score frame 4928 counter 93 index 25 score 52
+INTERACTIVE score frame 5009 counter 174 index 212 score 53
+INTERACTIVE score frame 5052 counter 217 index 193 score 54
+INTERACTIVE score frame 5135 counter 44 index 252 score 55
+INTERACTIVE score frame 5181 counter 90 index 168 score 56
+INTERACTIVE score frame 5232 counter 141 index 27 score 57
+INTERACTIVE score frame 5289 counter 198 index 200 score 58
+PERF gap 100/103 long 0 draw 0/2 drops 5 turn 0 free 635400
+INTERACTIVE score frame 5369 counter 22 index 36 score 59
+INTERACTIVE score frame 5398 counter 51 index 19 score 60
+INTERACTIVE score frame 5506 counter 159 index 159 score 61
+INTERACTIVE score frame 5573 counter 226 index 118 score 62
+INTERACTIVE score frame 5599 counter 252 index 204 score 63
+INTERACTIVE score frame 5679 counter 76 index 30 score 64
+INTERACTIVE score frame 5720 counter 117 index 21 score 65
+INTERACTIVE score frame 5828 counter 225 index 109 score 66
+INTERACTIVE score frame 5896 counter 37 index 65 score 67
+INTERACTIVE score frame 5937 counter 78 index 184 score 68
+PERF gap 100/102 long 0 draw 0/2 drops 6 turn 0 free 635040
+INTERACTIVE score frame 5991 counter 132 index 20 score 69
+INTERACTIVE score frame 6031 counter 172 index 22 score 70
+INTERACTIVE score frame 6086 counter 227 index 83 score 71
+INTERACTIVE score frame 6166 counter 51 index 147 score 72
+INTERACTIVE score frame 6193 counter 78 index 8 score 73
+INTERACTIVE score frame 6261 counter 146 index 80 score 74
+INTERACTIVE score frame 6306 counter 191 index 81 score 75
+INTERACTIVE score frame 6378 counter 7 index 251 score 76
+INTERACTIVE score frame 6472 counter 101 index 83 score 77
+INTERACTIVE score frame 6551 counter 180 index 4 score 78
+PERF gap 100/102 long 0 draw 0/2 drops 6 turn 0 free 635584
+INTERACTIVE score frame 6654 counter 27 index 93 score 79
+INTERACTIVE score frame 6773 counter 146 index 238 score 80
+INTERACTIVE score frame 6813 counter 186 index 170 score 81
+INTERACTIVE score frame 6892 counter 9 index 45 score 82
+INTERACTIVE score frame 6936 counter 53 index 113 score 83
+INTERACTIVE score frame 7061 counter 178 index 220 score 84
+PERF gap 100/103 long 0 draw 0/2 drops 5 turn 0 free 635224
+INTERACTIVE score frame 7166 counter 27 index 93 score 85
+INTERACTIVE score frame 7285 counter 146 index 238 score 86
+INTERACTIVE score frame 7325 counter 186 index 170 score 87
+INTERACTIVE score frame 7404 counter 9 index 45 score 88
+INTERACTIVE score frame 7448 counter 53 index 113 score 89
+INTERACTIVE score frame 7573 counter 178 index 220 score 90
+INTERACTIVE score frame 7675 counter 24 index 202 score 91
+INTERACTIVE score frame 7715 counter 64 index 56 score 92
+PERF gap 99/102 long 0 draw 0/2 drops 5 turn 0 free 635224
+INTERACTIVE score frame 7831 counter 180 index 28 score 93
+INTERACTIVE score frame 7868 counter 217 index 243 score 94
+INTERACTIVE score frame 7893 counter 242 index 34 score 95
+INTERACTIVE score frame 7943 counter 36 index 138 score 96
+INTERACTIVE score frame 7980 counter 73 index 225 score 97
+INTERACTIVE score frame 8027 counter 120 index 84 score 98
+INTERACTIVE score frame 8067 counter 160 index 222 score 99
+INTERACTIVE score frame 8144 counter 237 index 167 score 100
+INTERACTIVE score frame 8173 counter 10 index 112 score 101
+INTERACTIVE score frame 8249 counter 86 index 4 score 102
+INTERACTIVE score frame 8341 counter 178 index 58 score 103
+PERF gap 100/113 long 0 draw 0/3 drops 6 turn 0 free 635368
+INTERACTIVE score frame 8474 counter 55 index 195 score 104
+INTERACTIVE score frame 8563 counter 144 index 254 score 109
+INTERACTIVE score frame 8597 counter 178 index 36 score 110
+INTERACTIVE score frame 8700 counter 25 index 237 score 111
+INTERACTIVE score frame 8747 counter 72 index 118 score 112
+INTERACTIVE score frame 8777 counter 102 index 38 score 113
+INTERACTIVE score frame 8837 counter 162 index 108 score 114
+INTERACTIVE score frame 8928 counter 253 index 137 score 115
+PERF gap 100/102 long 0 draw 1/4 drops 4 turn 0 free 635536
+INTERACTIVE score frame 8969 counter 38 index 100 score 116
+INTERACTIVE score frame 9042 counter 111 index 63 score 117
+INTERACTIVE score frame 9083 counter 152 index 32 score 118
+INTERACTIVE score frame 9170 counter 239 index 197 score 119
+INTERACTIVE score frame 9197 counter 10 index 10 score 120
+INTERACTIVE score frame 9225 counter 38 index 104 score 121
+INTERACTIVE score frame 9269 counter 82 index 126 score 122
+INTERACTIVE score frame 9525 counter 82 index 114 score 123
+PERF gap 99/104 long 0 draw 1/8 drops 4 turn 0 free 635352
+INTERACTIVE score frame 9568 counter 125 index 107 score 124
+INTERACTIVE score frame 9625 counter 182 index 252 score 125
+INTERACTIVE score frame 9696 counter 253 index 111 score 126
+INTERACTIVE score frame 9810 counter 111 index 47 score 127
+INTERACTIVE miss frame 9839 counter 140 score 127 kind 2 lane 0
+PERF gap 100/107 long 0 draw 1/11 drops 4 turn 0 free 635504
+INTERACTIVE score frame 9937 counter 64 index 202 score 128
+INTERACTIVE score frame 10093 counter 220 index 170 score 129
+INTERACTIVE score frame 10140 counter 11 index 249 score 130
+INTERACTIVE score frame 10179 counter 50 index 160 score 131
+INTERACTIVE score frame 10221 counter 92 index 172 score 132
+INTERACTIVE score frame 10385 counter 0 index 236 score 133
+PERF gap 100/102 long 0 draw 0/2 drops 5 turn 0 free 634784
+INTERACTIVE score frame 10413 counter 28 index 44 score 134
+INTERACTIVE score frame 10484 counter 99 index 115 score 135
+INTERACTIVE score frame 10510 counter 125 index 243 score 136
+INTERACTIVE miss frame 10610 counter 225 score 136 kind 2 lane 2
+STATE136 counter 225 index 133 boat 1 cooldown 15 agefrac 26 miss 0 fish 20 drops [3,2,1,4,111,0][0,1,1,2,176,79][0,0,1,2,64,37][2,2,1,8,0,111][2,0,1,1,32,0]
+STATE136 counter 224 index 234 boat 1 cooldown 14 agefrac 36 miss -1 fish 20 drops [3,1,1,5,1,71]
+STATE136 counter 225 index 163 boat 1 cooldown 13 agefrac 46 miss -1 fish 20 drops [3,1,1,5,2,70]
+STATE136 counter 226 index 64 boat 1 cooldown 12 agefrac 56 miss -1 fish 20 drops [3,1,1,5,3,69]
+STATE136 counter 227 index 81 boat 1 cooldown 10 agefrac 2 miss -1 fish 20 drops [3,1,1,5,5,67]
+STATE136 counter 228 index 166 boat 1 cooldown 9 agefrac 12 miss -1 fish 20 drops [3,1,1,5,6,66]
+STATE136 counter 229 index 79 boat 1 cooldown 8 agefrac 22 miss -1 fish 36 drops [3,1,1,5,7,65]
+STATE136 counter 230 index 156 boat 1 cooldown 7 agefrac 32 miss -1 fish 36 drops [3,1,1,5,8,65]
+STATE136 counter 231 index 29 boat 1 cooldown 6 agefrac 42 miss -1 fish 36 drops [3,1,1,5,9,63]
+STATE136 counter 232 index 162 boat 1 cooldown 5 agefrac 52 miss -1 fish 36 drops [3,1,1,5,10,63]
+STATE136 counter 233 index 59 boat 1 cooldown 4 agefrac 62 miss -1 fish 36 drops [3,1,1,5,11,62]
+STATE136 counter 234 index 56 boat 1 cooldown 2 agefrac 8 miss -1 fish 52 drops [3,1,1,5,13,60]
+STATE136 counter 235 index 41 boat 1 cooldown 1 agefrac 18 miss -1 fish 52 drops [3,1,1,5,14,60]
+STATE136 counter 236 index 222 boat 1 cooldown 0 agefrac 28 miss -1 fish 52 drops [3,1,1,5,15,59]
+STATE136 counter 237 index 31 boat 1 cooldown 15 agefrac 38 miss -1 fish 52 drops [3,1,1,5,16,58][0,1,1,1,0,0]
+STATE136 counter 238 index 172 boat 1 cooldown 14 agefrac 48 miss -1 fish 52 drops [3,1,1,5,17,58][0,1,1,1,1,0]
+STATE136 counter 239 index 109 boat 1 cooldown 13 agefrac 58 miss -1 fish 52 drops [3,1,1,5,18,57][0,1,1,1,2,0]
+STATE136 counter 240 index 50 boat 1 cooldown 11 agefrac 4 miss -1 fish 52 drops [3,1,1,5,20,56][0,1,1,1,4,0]
+STATE136 counter 241 index 11 boat 1 cooldown 10 agefrac 14 miss -1 fish 52 drops [3,1,1,5,21,55][0,1,1,1,5,0]
+STATE136 counter 242 index 72 boat 1 cooldown 9 agefrac 24 miss -1 fish 52 drops [3,1,1,5,22,55][0,1,1,1,6,0]
+STATE136 counter 243 index 121 boat 1 cooldown 8 agefrac 34 miss -1 fish 52 drops [3,1,1,5,23,55][0,1,1,1,7,0]
+STATE136 counter 244 index 110 boat 1 cooldown 7 agefrac 44 miss -1 fish 52 drops [3,1,1,5,24,54][0,1,1,1,8,0]
+STATE136 counter 245 index 55 boat 1 cooldown 6 agefrac 54 miss -1 fish 52 drops [3,1,1,5,25,53][0,1,1,1,9,0]
+STATE136 counter 246 index 36 boat 1 cooldown 4 agefrac 0 miss -1 fish 52 drops [3,1,1,5,27,52][0,1,1,1,11,0]
+STATE136 counter 247 index 197 boat 1 cooldown 3 agefrac 10 miss -1 fish 52 drops [3,1,1,5,28,52][0,1,1,1,12,0]
+STATE136 counter 248 index 234 boat 1 cooldown 2 agefrac 20 miss -1 fish 52 drops [3,1,1,5,29,52][0,1,1,1,13,0]
+STATE136 counter 249 index 163 boat 1 cooldown 1 agefrac 30 miss -1 fish 52 drops [3,1,1,5,30,51][0,1,1,1,14,0]
+STATE136 counter 250 index 64 boat 1 cooldown 0 agefrac 40 miss -1 fish 52 drops [3,1,1,5,31,50][0,1,1,1,15,0]
+STATE136 counter 251 index 65 boat 1 cooldown 15 agefrac 50 miss -1 fish 52 drops [3,1,1,5,32,50][0,1,1,1,16,0]
+STATE136 counter 252 index 86 boat 1 cooldown 14 agefrac 60 miss -1 fish 52 drops [3,1,1,5,33,50][0,1,1,1,17,0]
+STATE136 counter 253 index 191 boat 1 cooldown 12 agefrac 6 miss -1 fish 52 drops [3,1,1,5,35,49][0,1,1,1,19,0]
+STATE136 counter 254 index 204 boat 1 cooldown 11 agefrac 16 miss -1 fish 52 drops [3,1,1,5,36,49][0,1,1,1,20,0]
+STATE136 counter 255 index 13 boat 1 cooldown 10 agefrac 26 miss -1 fish 52 drops [3,1,1,5,37,48][0,1,1,1,21,0]
+STATE136 counter 0 index 82 boat 1 cooldown 9 agefrac 36 miss -1 fish 52 drops [3,1,1,5,38,48][0,1,1,1,22,0]
+STATE136 counter 1 index 171 boat 1 cooldown 8 agefrac 46 miss -1 fish 52 drops [3,1,1,5,39,48][0,1,1,1,23,0]
+STATE136 counter 2 index 104 boat 1 cooldown 7 agefrac 56 miss -1 fish 52 drops [3,1,1,5,40,47][0,1,1,1,24,0]
+STATE136 counter 3 index 25 boat 1 cooldown 5 agefrac 2 miss -1 fish 52 drops [3,1,1,5,42,47][0,1,1,1,26,0]
+STATE136 counter 4 index 142 boat 1 cooldown 4 agefrac 12 miss -1 fish 52 drops [3,1,1,5,43,46][0,1,1,1,27,0]
+STATE136 counter 5 index 215 boat 1 cooldown 3 agefrac 22 miss -1 fish 52 drops [3,1,1,5,44,46][0,1,1,1,28,0]
+STATE136 counter 6 index 68 boat 1 cooldown 2 agefrac 32 miss -1 fish 52 drops [3,1,1,5,45,46][0,1,1,1,29,0]
+STATE136 counter 7 index 101 boat 1 cooldown 1 agefrac 42 miss -1 fish 52 drops [3,1,1,5,46,46][0,1,1,1,30,0]
+STATE136 counter 8 index 10 boat 1 cooldown 0 agefrac 52 miss -1 fish 52 drops [3,1,1,5,47,46][0,1,1,1,31,0]
+STATE136 counter 9 index 107 boat 1 cooldown 15 agefrac 62 miss -1 fish 52 drops [3,1,1,5,48,46][0,1,1,1,32,0][0,0,1,1,0,0]
+STATE136 counter 10 index 40 boat 1 cooldown 13 agefrac 8 miss -1 fish 52 drops [3,1,1,5,50,45][0,1,1,1,34,0][0,0,1,1,2,0]
+STATE136 counter 11 index 217 boat 1 cooldown 12 agefrac 18 miss -1 fish 52 drops [3,1,1,5,51,45][0,1,1,1,35,0][0,0,1,1,3,0]
+STATE136 counter 12 index 78 boat 1 cooldown 11 agefrac 28 miss -1 fish 52 drops [3,1,1,5,52,45][0,1,1,1,36,0][0,0,1,1,4,0]
+STATE136 counter 13 index 151 boat 1 cooldown 10 agefrac 38 miss -1 fish 52 drops [3,1,1,5,53,45][0,1,1,1,37,0][0,0,1,1,5,0]
+STATE136 counter 14 index 4 boat 1 cooldown 9 agefrac 48 miss -1 fish 52 drops [3,1,1,5,54,45][0,1,1,1,38,0][0,0,1,1,6,0]
+STATE136 counter 15 index 37 boat 1 cooldown 8 agefrac 58 miss -1 fish 52 drops [3,1,1,5,55,44][0,1,1,1,39,0][0,0,1,1,7,0]
+STATE136 counter 16 index 202 boat 1 cooldown 6 agefrac 4 miss -1 fish 52 drops [3,1,1,5,57,44][0,1,1,1,41,0][0,0,1,1,9,0]
+STATE136 counter 17 index 3 boat 1 cooldown 5 agefrac 14 miss -1 fish 52 drops [3,1,1,5,58,44][0,1,1,1,42,0][0,0,1,1,10,0]
+STATE136 counter 18 index 32 boat 1 cooldown 4 agefrac 24 miss -1 fish 52 drops [3,1,1,5,59,44][0,1,1,1,43,0][0,0,1,1,11,0]
+STATE136 counter 19 index 177 boat 1 cooldown 3 agefrac 34 miss -1 fish 52 drops [3,1,1,5,60,44][0,1,1,1,44,0][0,0,1,1,12,0]
+STATE136 counter 20 index 134 boat 1 cooldown 2 agefrac 44 miss -1 fish 52 drops [3,1,1,5,61,44][0,1,1,1,45,0][0,0,1,1,13,0]
+STATE136 counter 21 index 175 boat 1 cooldown 1 agefrac 54 miss -1 fish 52 drops [3,1,1,5,62,44][0,1,1,1,46,0][0,0,1,1,14,0]
+STATE136 counter 22 index 148 boat 1 cooldown 15 agefrac 0 miss -1 fish 52 drops [3,1,1,5,64,44][0,1,1,1,48,0][0,0,1,1,16,0]
+STATE136 counter 23 index 245 boat 1 cooldown 14 agefrac 10 miss -1 fish 52 drops [3,1,1,5,65,44][0,1,1,1,49,0][0,0,1,1,17,0]
+STATE136 counter 24 index 218 boat 1 cooldown 13 agefrac 20 miss -1 fish 52 drops [3,1,1,5,66,44][0,1,1,1,50,0][0,0,1,1,18,0]
+STATE136 counter 25 index 83 boat 1 cooldown 12 agefrac 30 miss -1 fish 52 drops [3,1,1,5,67,44][0,1,1,1,51,0][0,0,1,1,19,0]
+STATE136 counter 26 index 176 boat 1 cooldown 11 agefrac 40 miss -1 fish 52 drops [3,1,1,5,68,44][0,1,1,1,52,0][0,0,1,1,20,0]
+STATE136 counter 27 index 129 boat 1 cooldown 10 agefrac 50 miss -1 fish 52 drops [3,1,1,5,69,45][0,1,1,1,53,0][0,0,1,1,21,0]
+STATE136 counter 28 index 150 boat 1 cooldown 9 agefrac 60 miss -1 fish 52 drops [3,1,1,5,70,45][0,1,1,1,54,0][0,0,1,1,22,0]
+STATE136 counter 29 index 255 boat 1 cooldown 7 agefrac 6 miss -1 fish 52 drops [3,1,1,5,72,45][0,1,1,1,56,0][0,0,1,1,24,0]
+STATE136 counter 30 index 12 boat 1 cooldown 6 agefrac 16 miss -1 fish 52 drops [3,1,1,5,73,45][0,1,1,1,57,0][0,0,1,1,25,0]
+STATE136 counter 31 index 77 boat 1 cooldown 5 agefrac 26 miss -1 fish 52 drops [3,1,1,5,74,45][0,1,1,1,58,0][0,0,1,1,26,0]
+STATE136 counter 32 index 146 boat 1 cooldown 4 agefrac 36 miss -1 fish 52 drops [3,1,1,5,75,46][0,1,1,1,59,0][0,0,1,1,27,0]
+STATE136 counter 33 index 235 boat 1 cooldown 3 agefrac 46 miss -1 fish 52 drops [3,1,1,5,76,46][0,1,1,1,60,0][0,0,1,1,28,0]
+STATE136 counter 34 index 168 boat 1 cooldown 2 agefrac 56 miss -1 fish 52 drops [3,1,1,5,77,46][0,1,1,1,61,0][0,0,1,1,29,0]
+STATE136 counter 35 index 89 boat 1 cooldown 0 agefrac 2 miss -1 fish 52 drops [3,1,1,5,79,47][0,1,1,1,63,0][0,0,1,1,31,0]
+STATE136 counter 36 index 244 boat 1 cooldown 15 agefrac 12 miss -1 fish 52 drops [3,1,1,5,80,47][0,1,1,1,64,0][0,0,1,1,32,0]
+STATE136 counter 37 index 213 boat 1 cooldown 14 agefrac 22 miss -1 fish 52 drops [3,1,1,5,81,48][0,1,1,1,65,0][0,0,1,1,33,0]
+STATE136 counter 38 index 58 boat 1 cooldown 13 agefrac 32 miss -1 fish 52 drops [3,1,1,5,82,48][0,1,1,1,66,0][0,0,1,1,34,0]
+STATE136 counter 39 index 51 boat 1 cooldown 12 agefrac 42 miss -1 fish 52 drops [3,1,1,5,83,49][0,1,1,1,67,0][0,0,1,1,35,0]
+STATE136 counter 40 index 16 boat 1 cooldown 11 agefrac 52 miss -1 fish 52 drops [3,1,1,5,84,49][0,1,1,1,68,0][0,0,1,1,36,0]
+STATE136 counter 41 index 97 boat 1 cooldown 10 agefrac 62 miss -1 fish 52 drops [3,1,1,5,85,50][0,1,1,1,69,0][0,0,1,1,37,0]
+STATE136 counter 42 index 246 boat 1 cooldown 8 agefrac 8 miss -1 fish 52 drops [3,1,1,5,87,51][0,1,1,1,71,0][0,0,1,1,39,0]
+STATE136 counter 43 index 223 boat 1 cooldown 7 agefrac 18 miss -1 fish 52 drops [3,1,1,5,88,52][0,1,1,1,72,0][0,0,1,1,40,0]
+STATE136 counter 44 index 108 boat 1 cooldown 6 agefrac 28 miss -1 fish 52 drops [3,1,1,5,89,52][0,1,1,1,73,0][0,0,1,1,41,0]
+STATE136 counter 45 index 45 boat 1 cooldown 5 agefrac 38 miss -1 fish 52 drops [3,1,1,5,90,53][0,1,1,1,74,0][0,0,1,1,42,0]
+STATE136 counter 46 index 242 boat 1 cooldown 4 agefrac 48 miss -1 fish 52 drops [3,1,1,5,91,54][0,1,1,1,75,0][0,0,1,1,43,0]
+STATE136 counter 47 index 203 boat 1 cooldown 3 agefrac 58 miss -1 fish 52 drops [3,1,1,5,92,54][0,1,1,1,76,0][0,0,1,1,44,0]
+STATE136 counter 48 index 8 boat 1 cooldown 1 agefrac 4 miss -1 fish 52 drops [3,1,1,5,94,56][0,1,1,1,78,0][0,0,1,1,46,0]
+STATE136 counter 49 index 57 boat 1 cooldown 0 agefrac 14 miss -1 fish 52 drops [3,1,1,5,95,56][0,1,1,1,79,0][0,0,1,1,47,0]
+STATE136 counter 50 index 98 boat 1 cooldown 15 agefrac 24 miss -1 fish 52 drops [3,1,1,6,0,56][0,1,1,2,0,20][0,0,1,1,48,0]
+STATE136 counter 51 index 251 boat 1 cooldown 14 agefrac 34 miss -1 fish 52 drops [3,1,1,6,1,57][0,1,1,2,1,25][0,0,1,1,49,0]
+STATE136 counter 52 index 248 boat 1 cooldown 13 agefrac 44 miss -1 fish 52 drops [3,1,1,6,2,57][0,1,1,2,2,25][0,0,1,1,50,0]
+STATE136 counter 53 index 233 boat 1 cooldown 12 agefrac 54 miss -1 fish 52 drops [3,1,1,6,3,57][0,1,1,2,3,25][0,0,1,1,51,0]
+STATE136 counter 54 index 158 boat 1 cooldown 10 agefrac 0 miss -1 fish 52 drops [3,1,1,6,5,57][0,1,1,2,5,25][0,0,1,1,53,0]
+STATE136 counter 55 index 39 boat 1 cooldown 9 agefrac 10 miss -1 fish 52 drops [3,1,1,6,6,57][0,1,1,2,6,25][0,0,1,1,54,0]
+STATE136 counter 56 index 212 boat 1 cooldown 8 agefrac 20 miss -1 fish 52 drops [3,1,1,6,7,58][0,1,1,2,7,25][0,0,1,1,55,0]
+STATE136 counter 57 index 53 boat 1 cooldown 7 agefrac 30 miss -1 fish 52 drops [3,1,1,6,8,58][0,1,1,2,8,25][0,0,1,1,56,0]
+STATE136 counter 58 index 26 boat 1 cooldown 6 agefrac 40 miss -1 fish 52 drops [3,1,1,6,9,58][0,1,1,2,9,26][0,0,1,1,57,0]
+STATE136 counter 59 index 147 boat 1 cooldown 5 agefrac 50 miss -1 fish 52 drops [3,1,1,6,10,58][0,1,1,2,10,26][0,0,1,1,58,0]
+STATE136 counter 60 index 240 boat 1 cooldown 4 agefrac 60 miss -1 fish 52 drops [3,1,1,6,11,59][0,1,1,2,11,26][0,0,1,1,59,0]
+STATE136 counter 61 index 193 boat 1 cooldown 2 agefrac 6 miss -1 fish 52 drops [3,1,1,6,13,59][0,1,1,2,13,26][0,0,1,1,61,0]
+STATE136 counter 62 index 214 boat 1 cooldown 1 agefrac 16 miss -1 fish 52 drops [3,1,1,6,14,60][0,1,1,2,14,25][0,0,1,1,62,0]
+STATE136 counter 63 index 63 boat 1 cooldown 0 agefrac 26 miss -1 fish 52 drops [3,1,1,6,15,60][0,1,1,2,15,25][0,0,1,1,63,0]
+STATE136 counter 64 index 142 boat 1 cooldown 15 agefrac 36 miss -1 fish 52 drops [3,1,1,6,16,60][0,1,1,2,16,25][0,0,1,1,64,0]
+STATE136 counter 65 index 215 boat 1 cooldown 14 agefrac 46 miss -1 fish 52 drops [3,1,1,6,17,61][0,1,1,2,17,25][0,0,1,1,65,0]
+STATE136 counter 66 index 68 boat 1 cooldown 13 agefrac 56 miss -1 fish 52 drops [3,1,1,6,18,61][0,1,1,2,18,26][0,0,1,1,66,0]
+STATE136 counter 67 index 101 boat 1 cooldown 11 agefrac 2 miss -1 fish 52 drops [3,1,1,6,20,62][0,1,1,2,20,26][0,0,1,1,68,0]
+STATE136 counter 68 index 10 boat 1 cooldown 10 agefrac 12 miss -1 fish 52 drops [3,1,1,6,21,62][0,1,1,2,21,26][0,0,1,1,69,0]
+STATE136 counter 69 index 67 boat 1 cooldown 9 agefrac 22 miss -1 fish 52 drops [3,1,1,6,22,63][0,1,1,2,22,26][0,0,1,1,70,0]
+STATE136 counter 70 index 96 boat 1 cooldown 8 agefrac 32 miss -1 fish 52 drops [3,1,1,6,23,63][0,1,1,2,23,27][0,0,1,1,71,0]
+STATE136 counter 71 index 241 boat 1 cooldown 7 agefrac 42 miss -1 fish 52 drops [3,1,1,6,24,63][0,1,1,2,24,27][0,0,1,1,72,0]
+STATE136 counter 72 index 198 boat 1 cooldown 6 agefrac 52 miss -1 fish 52 drops [3,1,1,6,25,64][0,1,1,2,25,27][0,0,1,1,73,0]
+STATE136 counter 73 index 239 boat 1 cooldown 5 agefrac 62 miss -1 fish 52 drops [3,1,1,6,26,64][0,1,1,2,26,27][0,0,1,1,74,0]
+STATE136 counter 74 index 188 boat 1 cooldown 3 agefrac 8 miss -1 fish 52 drops [3,1,1,6,28,64][0,1,1,2,28,26][0,0,1,1,76,0]
+STATE136 counter 75 index 189 boat 1 cooldown 2 agefrac 18 miss -1 fish 52 drops [3,1,1,6,29,65][0,1,1,2,29,26][0,0,1,1,77,0]
+STATE136 counter 76 index 194 boat 1 cooldown 1 agefrac 28 miss -1 fish 52 drops [3,1,1,6,30,65][0,1,1,2,30,27][0,0,1,1,78,0]
+STATE136 counter 77 index 219 boat 1 cooldown 0 agefrac 38 miss -1 fish 52 drops [3,1,1,6,31,65][0,1,1,2,31,27][0,0,1,1,79,0]
+STATE136 counter 78 index 168 boat 1 cooldown 15 agefrac 48 miss -1 fish 52 drops [3,1,1,6,32,65][0,1,1,2,32,27][0,0,1,2,0,20]
+STATE136 counter 79 index 89 boat 1 cooldown 14 agefrac 58 miss -1 fish 52 drops [3,1,1,6,33,66][0,1,1,2,33,27][0,0,1,2,1,25]
+STATE136 counter 80 index 206 boat 1 cooldown 12 agefrac 4 miss -1 fish 52 drops [3,1,1,6,35,67][0,1,1,2,35,28][0,0,1,2,3,25]
+STATE136 counter 81 index 23 boat 1 cooldown 11 agefrac 14 miss -1 fish 52 drops [3,1,1,6,36,68][0,1,1,2,36,28][0,0,1,2,4,25]
+STATE136 counter 82 index 132 boat 1 cooldown 10 agefrac 24 miss -1 fish 52 drops [3,1,1,6,37,68][0,1,1,2,37,28][0,0,1,2,5,25]
+STATE136 counter 83 index 165 boat 1 cooldown 9 agefrac 34 miss -1 fish 52 drops [3,1,1,6,38,69][0,1,1,2,38,28][0,0,1,2,6,25]
+STATE136 counter 84 index 74 boat 1 cooldown 8 agefrac 44 miss -1 fish 52 drops [3,1,1,6,39,69][0,1,1,2,39,29][0,0,1,2,7,25]
+STATE136 counter 85 index 131 boat 1 cooldown 7 agefrac 54 miss -1 fish 52 drops [3,1,1,6,40,70][0,1,1,2,40,29][0,0,1,2,8,25]
+STATE136 counter 86 index 160 boat 1 cooldown 5 agefrac 0 miss -1 fish 52 drops [3,1,1,6,42,71][0,1,1,2,42,31][0,0,1,2,10,26]
+STATE136 counter 87 index 49 boat 1 cooldown 4 agefrac 10 miss -1 fish 52 drops [3,1,1,6,43,72][0,1,1,2,43,31][0,0,1,2,11,26]
+STATE136 counter 88 index 6 boat 1 cooldown 3 agefrac 20 miss -1 fish 52 drops [3,1,1,6,44,72][0,1,1,2,44,32][0,0,1,2,12,26]
+STATE136 counter 89 index 47 boat 1 cooldown 2 agefrac 30 miss -1 fish 52 drops [3,1,1,6,45,73][0,1,1,2,45,32][0,0,1,2,13,26]
+STATE136 counter 90 index 252 boat 1 cooldown 1 agefrac 40 miss -1 fish 52 drops [3,1,1,6,46,73][0,1,1,2,46,32][0,0,1,2,14,25]
+STATE136 counter 91 index 253 boat 1 cooldown 0 agefrac 50 miss -1 fish 52 drops [3,1,1,6,47,74][0,1,1,2,47,32][0,0,1,2,15,25]
+STATE136 counter 92 index 28 boat 1 cooldown 15 agefrac 60 miss -1 fish 52 drops [3,1,1,6,48,74][0,1,1,2,48,32][0,0,1,2,16,25][0,1,1,1,0,0]
+STATE136 counter 93 index 157 boat 1 cooldown 13 agefrac 6 miss -1 fish 52 drops [3,1,1,6,50,76][0,1,1,2,50,32][0,0,1,2,18,26][0,1,1,1,2,0]
+STATE136 counter 94 index 34 boat 1 cooldown 12 agefrac 16 miss -1 fish 52 drops [3,1,1,6,51,76][0,1,1,2,51,33][0,0,1,2,19,26][0,1,1,1,3,0]
+STATE136 counter 95 index 187 boat 1 cooldown 11 agefrac 26 miss -1 fish 52 drops [3,1,1,6,52,77][0,1,1,2,52,33][0,0,1,2,20,26][0,1,1,1,4,0]
+STATE136 counter 96 index 184 boat 1 cooldown 10 agefrac 36 miss -1 fish 52 drops [3,1,1,6,53,78][0,1,1,2,53,33][0,0,1,2,21,26][0,1,1,1,5,0]
+STATE136 counter 97 index 169 boat 1 cooldown 9 agefrac 46 miss -1 fish 52 drops [3,1,1,6,54,78][0,1,1,2,54,33][0,0,1,2,22,26][0,1,1,1,6,0]
+STATE136 counter 98 index 94 boat 1 cooldown 8 agefrac 56 miss -1 fish 52 drops [3,1,1,6,55,79][0,1,1,2,55,33][0,0,1,2,23,27][0,1,1,1,7,0]
+STATE136 counter 99 index 231 boat 1 cooldown 6 agefrac 2 miss -1 fish 52 drops [3,1,1,6,57,80][0,1,1,2,57,35][0,0,1,2,25,27][0,1,1,1,9,0]
+STATE136 counter 100 index 148 boat 1 cooldown 5 agefrac 12 miss -1 fish 52 drops [3,1,1,6,58,81][0,1,1,2,58,35][0,0,1,2,26,27][0,1,1,1,10,0]
+STATE136 counter 101 index 245 boat 1 cooldown 4 agefrac 22 miss -1 fish 52 drops [3,1,1,6,59,81][0,1,1,2,59,35][0,0,1,2,27,28][0,1,1,1,11,0]
+STATE136 counter 102 index 218 boat 1 cooldown 3 agefrac 32 miss -1 fish 52 drops [3,1,1,6,60,82][0,1,1,2,60,36][0,0,1,2,28,26][0,1,1,1,12,0]
+STATE136 counter 103 index 83 boat 1 cooldown 2 agefrac 42 miss -1 fish 52 drops [3,1,1,6,61,82][0,1,1,2,61,36][0,0,1,2,29,26][0,1,1,1,13,0]
+STATE136 counter 104 index 176 boat 1 cooldown 1 agefrac 52 miss -1 fish 52 drops [3,1,1,6,62,83][0,1,1,2,62,37][0,0,1,2,30,27][0,1,1,1,14,0]
+PERF gap 99/102 long 0 draw 0/2 drops 5 turn 0 free 634920
+STATE136 counter 105 index 129 boat 1 cooldown 0 agefrac 62 miss -1 fish 52 drops [3,1,1,6,63,83][0,1,1,2,63,37][0,0,1,2,31,27][0,1,1,1,15,0]
+STATE136 counter 106 index 2 boat 1 cooldown 14 agefrac 8 miss -1 fish 52 drops [3,1,1,6,65,85][0,1,1,2,65,38][0,0,1,2,33,27][0,1,1,1,17,0]
+STATE136 counter 107 index 27 boat 1 cooldown 13 agefrac 18 miss -1 fish 52 drops [3,1,1,6,66,85][0,1,1,2,66,38][0,0,1,2,34,27][0,1,1,1,18,0]
+STATE136 counter 108 index 152 boat 1 cooldown 12 agefrac 28 miss -1 fish 52 drops [3,1,1,6,67,86][0,1,1,2,67,39][0,0,1,2,35,28][0,1,1,1,19,0]
+STATE136 counter 109 index 9 boat 1 cooldown 11 agefrac 38 miss -1 fish 52 drops [3,1,1,6,68,86][0,1,1,2,68,39][0,0,1,2,36,28][0,1,1,1,20,0]
+STATE136 counter 110 index 62 boat 1 cooldown 10 agefrac 48 miss -1 fish 52 drops [3,1,1,6,69,87][0,1,1,2,69,39][0,0,1,2,37,28][0,1,1,1,21,0]
+STATE136 counter 111 index 71 boat 1 cooldown 9 agefrac 58 miss -1 fish 52 drops [3,1,1,6,70,87][0,1,1,2,70,39][0,0,1,2,38,28][0,1,1,1,22,0]
+STATE136 counter 112 index 116 boat 1 cooldown 7 agefrac 4 miss -1 fish 52 drops [3,1,1,6,72,88][0,1,1,2,72,40][0,0,1,2,40,29][0,1,1,1,24,0]
+STATE136 counter 113 index 85 boat 1 cooldown 6 agefrac 14 miss -1 fish 52 drops [3,1,1,6,73,89][0,1,1,2,73,40][0,0,1,2,41,29][0,1,1,1,25,0]
+STATE136 counter 114 index 186 boat 1 cooldown 5 agefrac 24 miss -1 fish 52 drops [3,1,1,6,74,90][0,1,1,2,74,40][0,0,1,2,42,31][0,1,1,1,26,0]
+STATE136 counter 115 index 179 boat 1 cooldown 4 agefrac 34 miss -1 fish 52 drops [3,1,1,6,75,90][0,1,1,2,75,40][0,0,1,2,43,31][0,1,1,1,27,0]
+STATE136 counter 116 index 144 boat 1 cooldown 3 agefrac 44 miss -1 fish 52 drops [3,1,1,6,76,91][0,1,1,2,76,41][0,0,1,2,44,32][0,1,1,1,28,0]
+STATE136 counter 117 index 225 boat 1 cooldown 2 agefrac 54 miss -1 fish 52 drops [3,1,1,6,77,92][0,1,1,2,77,41][0,0,1,2,45,32][0,1,1,1,29,0]
+STATE136 counter 118 index 118 boat 1 cooldown 0 agefrac 0 miss -1 fish 52 drops [3,1,1,6,79,93][0,1,1,2,79,42][0,0,1,2,47,32][0,1,1,1,31,0]
+STATE136 counter 119 index 199 boat 1 cooldown 15 agefrac 10 miss -1 fish 52 drops [3,1,1,6,80,93][0,1,1,2,80,42][0,0,1,2,48,32][0,1,1,1,32,0][1,2,1,1,0,0]
+STATE136 counter 120 index 244 boat 1 cooldown 14 agefrac 20 miss -1 fish 52 drops [3,1,1,6,81,94][0,1,1,2,81,43][0,0,1,2,49,32][0,1,1,1,33,0][1,2,1,1,1,0]
+STATE136 counter 121 index 213 boat 1 cooldown 13 agefrac 30 miss -1 fish 52 drops [3,1,1,6,82,95][0,1,1,2,82,43][0,0,1,2,50,32][0,1,1,1,34,0][1,2,1,1,2,0]
+STATE136 counter 122 index 58 boat 1 cooldown 12 agefrac 40 miss -1 fish 52 drops [3,1,1,6,83,95][0,1,1,2,83,43][0,0,1,2,51,33][0,1,1,1,35,0][1,2,1,1,3,0]
+INTERACTIVE score frame 10766 counter 123 index 51 score 137
+INTERACTIVE score frame 10886 counter 243 index 175 score 138
+INTERACTIVE score frame 10914 counter 15 index 61 score 139
+INTERACTIVE score frame 10997 counter 98 index 40 score 140
+INTERACTIVE score frame 11052 counter 153 index 63 score 141
+INTERACTIVE miss frame 11081 counter 182 score 141 kind 2 lane 0
+PERF gap 100/102 long 0 draw 1/3 drops 5 turn 0 free 635416
