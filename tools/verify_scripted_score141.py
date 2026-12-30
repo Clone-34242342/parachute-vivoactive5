@@ -1,13 +1,18 @@
 """Compare the deterministic Easy controller route through score 141."""
 
 import csv
+import argparse
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tests" / "data"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--watch", type=Path,
+                    default=DATA / "easy_scripted_score141_watch.log")
+args = parser.parse_args()
 rom_path = DATA / "easy_scripted_score141_rom_events.csv"
-watch_path = DATA / "easy_scripted_score141_watch.log"
+watch_path = args.watch
 
 rom = []
 score = 0

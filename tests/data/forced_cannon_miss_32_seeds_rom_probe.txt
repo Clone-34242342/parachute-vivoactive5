@@ -1,0 +1,64 @@
+0 first retry 293 score 0 busy 0
+0 0 miss 295 score 0 busy 0 calls40 0 pattern 000000000000
+1 first retry 1221 score 8 busy 0
+1 0 miss 1223 score 8 busy 0 calls40 0 pattern 000000000000
+2 first retry 1461 score 9 busy 1
+2 0 miss 1463 score 9 busy 1 calls40 40 pattern 111111111111
+3 first retry 629 score 2 busy 0
+3 0 miss 631 score 2 busy 0 calls40 0 pattern 000000000000
+4 first retry 293 score 0 busy 0
+4 0 miss 295 score 0 busy 0 calls40 0 pattern 000000000000
+5 first retry 2183 score 17 busy 1
+5 0 no miss busy 1 score 17
+6 first retry 4074 score 40 busy 1
+6 0 miss 4081 score 40 busy 1 calls40 40 pattern 111111111111
+7 first retry 5235 score 60 busy 0
+7 0 no miss busy 0 score 60
+8 first retry 293 score 0 busy 0
+8 0 miss 295 score 0 busy 0 calls40 0 pattern 000000000000
+9 first retry 2399 score 18 busy 1
+9 0 miss 2401 score 18 busy 1 calls40 40 pattern 111111111111
+10 first retry 597 score 2 busy 0
+10 0 miss 599 score 2 busy 0 calls40 0 pattern 000000000000
+11 first retry 1940 score 15 busy 0
+11 0 miss 1942 score 15 busy 0 calls40 0 pattern 000000000000
+12 first retry 629 score 2 busy 0
+12 0 miss 631 score 2 busy 0 calls40 0 pattern 000000000000
+13 first retry 293 score 0 busy 0
+13 0 miss 295 score 0 busy 0 calls40 0 pattern 000000000000
+14 first retry 2815 score 23 busy 0
+14 0 miss 2817 score 23 busy 0 calls40 0 pattern 000000000000
+15 first retry 2210 score 18 busy 1
+15 0 no miss busy 1 score 18
+16 first retry 1141 score 6 busy 1
+16 0 miss 1143 score 6 busy 1 calls40 40 pattern 111111111111
+17 first retry 613 score 2 busy 0
+17 0 miss 615 score 2 busy 0 calls40 0 pattern 000000000000
+18 first retry 1205 score 6 busy 0
+18 0 miss 1207 score 6 busy 0 calls40 0 pattern 000000000000
+19 first retry 1909 score 13 busy 1
+19 0 miss 1911 score 13 busy 1 calls40 40 pattern 111111111111
+20 first retry 2220 score 16 busy 1
+20 0 miss 2222 score 16 busy 1 calls40 40 pattern 111111111111
+21 first retry 3627 score 34 busy 0
+21 0 miss 3629 score 34 busy 0 calls40 0 pattern 000000000000
+22 first retry 5203 score 61 busy 1
+22 0 no miss busy 1 score 61
+23 first retry 2900 score 25 busy 0
+23 0 no miss busy 0 score 25
+24 first retry 5240 score 61 busy 1
+24 0 miss 5242 score 61 busy 1 calls40 40 pattern 111111111111
+25 first retry 597 score 2 busy 0
+25 0 miss 599 score 2 busy 0 calls40 0 pattern 000000000000
+26 first retry 3065 score 26 busy 0
+26 0 no miss busy 0 score 26
+27 first retry 4003 score 39 busy 1
+27 0 no miss busy 1 score 39
+28 first retry 4886 score 48 busy 1
+28 0 miss 4888 score 48 busy 1 calls40 40 pattern 111111111111
+29 first retry 1541 score 13 busy 0
+29 0 no miss busy 0 score 13
+30 first retry 8426 score 113 busy 0
+30 0 miss 8428 score 113 busy 0 calls40 0 pattern 000000000000
+31 first retry 4380 score 49 busy 1
+31 0 no miss busy 1 score 49

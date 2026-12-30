@@ -65,6 +65,7 @@ class DriftView extends WatchUi.View {
     var missCannonRetry;
     var missCannonLane;
     var missCannonSource;
+    var missCannonWaitFrames;
     var ticks;
     var starsRun;
     var starsTotal;
@@ -195,6 +196,7 @@ class DriftView extends WatchUi.View {
         missCannonRetry = false;
         missCannonLane = 2;
         missCannonSource = 1;
+        missCannonWaitFrames = 0;
         ticks = 0;
         starsRun = 0;
         nextBonus = 100;
@@ -462,7 +464,7 @@ class DriftView extends WatchUi.View {
             itemStates.add([item.lane, item.y, item.kind, item.age, item.state,
                             item.source, item.waitFrames]);
         }
-        savedRound = [27, hard, walking, false, boatLane, walkDirection,
+        savedRound = [28, hard, walking, false, boatLane, walkDirection,
                       score, misses, ticks, starsRun, itemStates,
                       nextBonus, pendingStar, spawnCooldown, ageFraction,
                       pendingBombs, bombCooldown, fishX, fishJumpTicks,
@@ -471,7 +473,8 @@ class DriftView extends WatchUi.View {
                       missKinds, missLane, simFrameRemainder,
                       fishMotion.state(), shipTransitionFrames, missFromCannon,
                       starSequenceStage, starSequenceWait, starShotsFired,
-                      missCannonRetry, missCannonLane, missCannonSource];
+                      missCannonRetry, missCannonLane, missCannonSource,
+                      missCannonWaitFrames];
         Storage.setValue("round", savedRound);
     }
 
@@ -490,7 +493,7 @@ class DriftView extends WatchUi.View {
              savedRound[0] != 21 && savedRound[0] != 22 &&
              savedRound[0] != 23 && savedRound[0] != 24 &&
              savedRound[0] != 25 && savedRound[0] != 26 &&
-             savedRound[0] != 27)) { return; }
+             savedRound[0] != 27 && savedRound[0] != 28)) { return; }
         var savedVersion = savedRound[0];
         demoMode = false;
         simFrameRemainder = savedVersion >= 15 && savedRound.size() > 28 ?
@@ -517,6 +520,8 @@ class DriftView extends WatchUi.View {
                          savedRound[36] : 2;
         missCannonSource = savedVersion >= 27 && savedRound.size() > 37 ?
                            savedRound[37] : 1;
+        missCannonWaitFrames = savedVersion >= 28 && savedRound.size() > 38 ?
+                               savedRound[38] : 50;
         ticks = savedRound[8];
         starsRun = savedRound[9];
         nextBonus = savedVersion >= 3 && savedRound.size() > 11 ? savedRound[11] : 100;
@@ -646,6 +651,7 @@ class DriftView extends WatchUi.View {
         missCannonRetry = false;
         missCannonLane = 2;
         missCannonSource = 1;
+        missCannonWaitFrames = 0;
         ticks = 0;
         starsRun = 0;
         nextBonus = 100;
@@ -1122,16 +1128,18 @@ class DriftView extends WatchUi.View {
         missKinds.add(kind >= 0 && kind <= 2 ? kind : 0);
         missLane = lane;
         missFromCannon = kind == 3;
-        // ROM bank 36 caller 4FC4 keeps choosing a cannon lane throughout
-        // this water reaction, even after the visible objects are cleared.
+        // ROM bank 36 caller 4FC4 keeps its cannon wait timer running
+        // during the water reaction. Lane choices start when it expires,
+        // even after the visible objects are cleared.
         missCannonRetry = false;
+        missCannonWaitFrames = 0;
         for (var pending = 0; pending < drops.size(); pending += 1) {
             var candidate = drops[pending];
-            if (candidate.kind == 3 && candidate.state == 4 &&
-                candidate.waitFrames >= 50) {
+            if (candidate.kind == 3 && candidate.state == 4) {
                 missCannonRetry = true;
                 missCannonLane = candidate.lane;
                 missCannonSource = candidate.source;
+                missCannonWaitFrames = candidate.waitFrames;
                 break;
             }
         }
@@ -1161,21 +1169,36 @@ class DriftView extends WatchUi.View {
             missFrames = elapsedFrames;
         }
         if (missFrames < previous) { missFrames = previous; }
-        // The cannon's hidden wait continues during the miss. In the ROM a
-        // queued cannon Toad can fire, drawing a target lane, three frames
-        // into the water reaction. Apply RNG in frame order to preserve it.
+        // The cannon's hidden wait continues during the miss. ROM bank 36
+        // chooses a lane once per frame after the wait expires. A successful
+        // occupancy claim can launch a shot during the reaction.
         for (var missFrame = previous + 1;
              missFrame <= missFrames; missFrame += 1) {
             romRandom.tickFrames(1);
-            if (missCannonRetry) { romRandom.lane(); }
-            if (missFrame >= 58) { continue; }
-            for (var queued = 0; queued < drops.size(); queued += 1) {
-                var waiting = drops[queued];
-                if (waiting.state != 4) { continue; }
-                waiting.age += 1;
-                if (waiting.age >= 50) {
-                    waiting.state = 5;
-                    waiting.age = 0;
+            if (missCannonRetry) {
+                missCannonWaitFrames += 1;
+                if (missCannonWaitFrames >= 51) {
+                    var targetLane = romRandom.lane();
+                    if (spawnHistory.claimCannon()) {
+                        missCannonRetry = false;
+                        var launched = false;
+                        for (var queued = 0; queued < drops.size(); queued += 1) {
+                            var waiting = drops[queued];
+                            if (waiting.kind != 3 || waiting.state != 4) { continue; }
+                            waiting.lane = targetLane;
+                            waiting.state = 5;
+                            waiting.age = 0;
+                            launched = true;
+                            break;
+                        }
+                        if (!launched) {
+                            var shot = new FallingItem(targetLane, 3,
+                                                       missCannonSource);
+                            shot.state = 5;
+                            shot.age = 0;
+                            drops.add(shot);
+                        }
+                    }
                 }
             }
         }
@@ -1198,7 +1221,7 @@ class DriftView extends WatchUi.View {
                 var retryCannon = new FallingItem(missCannonLane, 3,
                                                   missCannonSource);
                 retryCannon.state = 4;
-                retryCannon.waitFrames = 50;
+                retryCannon.waitFrames = missCannonWaitFrames;
                 drops.add(retryCannon);
             }
             missFrames = -1;

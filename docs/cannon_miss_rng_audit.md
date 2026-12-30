@@ -39,5 +39,5 @@ This is one scripted route; it does not establish full gameplay parity.
 Physical watch verification, other cannon and fish combinations, and visual
 timing remain open.
 
-Raw ROM trace: `work/rom_audit/comparison/score136_rom_state_extended.csv`.
-The hook script is `work/rom_audit/trace_score136_rom.py`.
+Raw ROM trace: `tests/data/score136_rom_state_extended.csv`. The local
+PyBoy hook script used for the trace is `work/rom_audit/trace_score136_rom.py`.

@@ -1,7 +1,7 @@
-# Parachute v0.43 for vívoactive 5
+# Parachute v0.44 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.43 release is public. It has passed simulator
+watch build. The GitHub v0.44 release is public. It has passed simulator
 testing and awaits a physical watch test. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
@@ -24,6 +24,17 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.44 cannon wait during a miss
+
+The ROM can start cannon lane selection partway through a miss if a cannon
+was already waiting. A shot can also fire during the reaction when its lane
+becomes free. The model now carries the cannon's remaining wait and occupancy
+state through the miss. ROM probes covered 23 forced misses across 32 seeds,
+plus early and late cannon waits in Easy and Hard. The deterministic v0.44
+simulator replay still matched all 140 score and miss onset events through
+score 141. See `docs/cannon_wait_audit_v0.44.md`. Other seeds and real-watch
+play remain open.
 
 ## v0.43 cannon retry after a miss
 
