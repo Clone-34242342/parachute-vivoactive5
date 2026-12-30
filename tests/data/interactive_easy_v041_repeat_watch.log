@@ -1,0 +1,224 @@
+INPUT tap x 196 y 199 state 0 buttons false flick false
+INTERACTIVE TEST START
+INTERACTIVE score frame 142 counter 171 index 139 score 1
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 172 counter 201 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 250 counter 23 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 262 counter 35 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 291 counter 64 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 303 counter 76 x 101 y 189
+INTERACTIVE score frame 368 counter 141 index 249 score 2
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 387 counter 160 x 286 y 189
+INTERACTIVE score frame 496 counter 13 index 185 score 3
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 518 counter 35 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 530 counter 47 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 578 counter 95 x 281 y 189
+PERF gap 99/124 long 0 draw 1/4 drops 2 turn 0 free 641688
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 596 counter 113 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 602 counter 119 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 608 counter 125 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 620 counter 137 x 281 y 189
+INTERACTIVE score frame 670 counter 187 index 251 score 4
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 686 counter 203 x 101 y 189
+INTERACTIVE score frame 720 counter 237 index 169 score 5
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 739 counter 0 x 286 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 751 counter 12 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 769 counter 30 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 781 counter 42 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 793 counter 54 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 805 counter 66 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 823 counter 84 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 835 counter 96 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 847 counter 108 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 865 counter 126 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 907 counter 168 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 919 counter 180 x 101 y 189
+INTERACTIVE score frame 1040 counter 45 index 153 score 6
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1062 counter 67 x 286 y 189
+INTERACTIVE score frame 1152 counter 157 index 89 score 7
+INPUT tap x 106 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1169 counter 174 x 106 y 189
+PERF gap 99/120 long 0 draw 0/3 drops 3 turn 0 free 641480
+INTERACTIVE score frame 1280 counter 29 index 201 score 8
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1319 counter 68 x 281 y 189
+INTERACTIVE score frame 1376 counter 125 index 201 score 9
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1396 counter 145 x 101 y 189
+INTERACTIVE score frame 1488 counter 237 index 25 score 10
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1510 counter 3 x 286 y 189
+INTERACTIVE score frame 1584 counter 77 index 217 score 11
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1605 counter 98 x 286 y 189
+INTERACTIVE score frame 1680 counter 173 index 169 score 12
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1695 counter 188 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1707 counter 200 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1719 counter 212 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1731 counter 224 x 281 y 189
+INTERACTIVE score frame 1758 counter 251 index 107 score 13
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1773 counter 10 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1785 counter 22 x 101 y 189
+PERF gap 100/156 long 2 draw 1/4 drops 3 turn 0 free 641512
+INTERACTIVE score frame 1840 counter 77 index 105 score 14
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 1862 counter 99 x 286 y 189
+INTERACTIVE score frame 1984 counter 221 index 185 score 15
+INPUT tap x 106 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2000 counter 237 x 106 y 189
+INTERACTIVE score frame 2165 counter 146 index 40 score 16
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2179 counter 160 x 286 y 189
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2191 counter 172 x 286 y 189
+INTERACTIVE score frame 2256 counter 237 index 123 score 17
+INPUT tap x 106 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2262 counter 243 x 106 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2277 counter 2 x 101 y 189
+INTERACTIVE score frame 2331 counter 56 index 104 score 18
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2352 counter 77 x 281 y 189
+INPUT tap x 286 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2358 counter 83 x 286 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2376 counter 101 x 101 y 189
+PERF gap 100/132 long 0 draw 0/2 drops 4 turn 0 free 641104
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2394 counter 119 x 281 y 189
+INTERACTIVE score frame 2434 counter 159 index 209 score 19
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2448 counter 173 x 101 y 189
+INPUT tap x 106 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2460 counter 185 x 106 y 189
+INTERACTIVE score frame 2558 counter 27 index 163 score 20
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2579 counter 48 x 281 y 189
+INTERACTIVE score frame 2647 counter 116 index 232 score 21
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2663 counter 132 x 281 y 189
+INTERACTIVE score frame 2698 counter 167 index 55 score 22
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2710 counter 179 x 101 y 189
+INPUT tap x 106 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2722 counter 191 x 106 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2728 counter 197 x 101 y 189
+INTERACTIVE score frame 2752 counter 221 index 87 score 23
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2776 counter 245 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2788 counter 1 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2800 counter 13 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2813 counter 26 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2836 counter 49 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2860 counter 73 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2902 counter 115 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2926 counter 139 x 281 y 189
+INTERACTIVE score frame 2948 counter 161 index 155 score 24
+PERF gap 100/121 long 0 draw 2/16 drops 4 turn 0 free 641288
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 2997 counter 210 x 101 y 189
+INTERACTIVE score frame 2998 counter 211 index 53 score 25
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3052 counter 9 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3063 counter 20 x 281 y 189
+INTERACTIVE score frame 3069 counter 26 index 172 score 26
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3141 counter 98 x 101 y 189
+INTERACTIVE score frame 3158 counter 115 index 9 score 27
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3248 counter 205 x 101 y 189
+INTERACTIVE score frame 3295 counter 252 index 12 score 28
+INTERACTIVE miss frame 3356 counter 57 score 28 kind 1 lane 2
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3356 counter 98 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3356 counter 104 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3356 counter 160 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3356 counter 176 x 101 y 189
+PERF gap 103/218 long 4 draw 2/19 drops 3 turn 0 free 641160
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3356 counter 51 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3356 counter 55 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3447 counter 146 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3459 counter 158 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3489 counter 188 x 281 y 189
+INTERACTIVE miss frame 3492 counter 191 score 28 kind 2 lane 2
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 207 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 217 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 33 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 74 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 86 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 98 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3492 counter 170 x 281 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3550 counter 247 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3592 counter 33 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3604 counter 45 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3616 counter 57 x 101 y 189
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3640 counter 81 x 281 y 189
+INTERACTIVE miss frame 3659 counter 100 score 28 kind 2 lane 0
+PERF gap 100/116 long 0 draw 1/11 drops 3 turn 0 free 640648
+INPUT tap x 281 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3659 counter 134 x 281 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3659 counter 21 x 101 y 189
+INPUT tap x 101 y 189 state 1 buttons false flick false
+INTERACTIVE input frame 3659 counter 51 x 101 y 189

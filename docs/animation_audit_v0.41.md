@@ -43,3 +43,6 @@ cannot be compared across a miss. The controller relay and miss recovery still
 need a closer audit before claiming full-session parity. Around score 100,
 some ROM score event frame numbers are one greater than the watch's despite
 matching RNG counters; this may reflect the ROM's own occasional frame stall.
+The later [input relay audit](input_relay_audit_v0.42.md) found variable touch
+delivery and test-clock drift, so the extra miss cannot yet be attributed to
+the game model.

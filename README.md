@@ -42,7 +42,9 @@ frames through score 1,000. This covers that route, not normal input or miss
 branches. See `docs/mode_route_audit_v0.42.md`. The v0.42 build ran in the
 Garmin simulator without an IQ error; installation and timing on a physical
 watch are pending. [The coverage map](docs/rom_coverage_v0.42.md) separates
-these results from the unverified branches.
+these results from the unverified branches. The
+[input relay audit](docs/input_relay_audit_v0.42.md) explains why the later
+normal-play difference cannot yet be assigned to a game rule.
 
 ## v0.41 animation and cannon audit
 
