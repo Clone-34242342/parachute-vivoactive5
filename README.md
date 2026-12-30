@@ -1,8 +1,8 @@
-# Parachute v0.43 development build for vívoactive 5
+# Parachute v0.43 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.41 release remains the latest public build; v0.43
-is built locally and awaits a physical watch test and GitHub upload. The
+watch build. The GitHub v0.43 release is public. It has passed simulator
+testing and awaits a physical watch test. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
