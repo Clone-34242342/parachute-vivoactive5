@@ -33,6 +33,7 @@ differences at scores 659, 705, and 991: the ROM chooses a regular spawn
 before checking the next star shot; it does not retry a spawn after a cap
 increase while bonus objects remain; and its spawn eligibility draw uses the
 pre-catch object count even when the score table is updated after the catch.
+The same route also matched 3,608 spawn-history mask changes through 1,000.
 See `docs/spawn_order_audit_v0.46.md`. This altered route cannot establish
 one-to-one behavior for normal inputs, misses, fish, or hazards. A separate
 normal Easy replay still matches 137 score events and three miss starts

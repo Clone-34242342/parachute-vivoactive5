@@ -36,6 +36,19 @@ python3 tools/verify_long_route.py \
   tests/data/auto_catch_score1000_v046_watch.log --through-score 1000
 ```
 
+A later test also compared the ROM and model's spawn-history masks at every
+change in this route. All 3,608 recorded score/counter/mask states matched
+through score 1,000. This checks more internal state than the score-event
+fixture, but it still does not compare every object's position or animation.
+Some RNG index snapshots differ within a frame. Recheck the history fixture
+with:
+
+```sh
+python3 tools/verify_history_route.py \
+  tests/data/auto_catch_history_rom.csv.gz \
+  tests/data/auto_catch_history_v046_watch.log.gz
+```
+
 This proves the recorded event sequence for one altered seed and route. It
 does not prove all intermediate object states, normal player input, Hard
 misses, fish rescues, Boo/bombs/hearts, every animation frame, or physical
