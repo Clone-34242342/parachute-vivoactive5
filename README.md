@@ -1,8 +1,10 @@
-# Parachute v0.46 for vívoactive 5
+# Parachute v0.47 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The v0.46 build passed a normal-screen simulator smoke test and
-awaits a physical watch test. The
+watch build. The v0.47 rules passed the long altered-route check and normal
+Easy and Hard simulator replays. The production build entered gameplay in
+the vívoactive 5 simulator without an IQ error; it awaits a physical watch
+test. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
@@ -24,6 +26,19 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.47 star target and special-actor audit
+
+A frame-by-frame comparison found one star shot targeting the wrong lane near
+score 630, despite matching score events. The ROM handles the catch and
+regular spawn eligibility before choosing that star lane. The watch now
+preserves that order when a catch crosses a score-table threshold. On the
+altered automatic-catch route, the updated test build matches all 832 score
+events and 21,728 visible cannon, star, and bonus actor records on 42,695
+uniquely aligned frames through score 1,000. See
+`docs/special_actor_audit_v0.47.md` for the precise scope. A normal Easy
+replay still matched 137 score events and three miss starts through score
+141. A no-input Hard replay matched one score and three miss starts.
 
 ## v0.46 long-route RNG order
 

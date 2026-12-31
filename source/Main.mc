@@ -1348,30 +1348,30 @@ class DriftView extends WatchUi.View {
             var preCatchActive = activeSpawnCount();
             var retryAfterCatch = false;
             var deferForTable = false;
+            var deferredStarWaiters = [];
             var priorCap = activeLimit();
             spawnCooldown -= frameRate;
             if (spawnCooldown < 0) {
                 spawnCooldown += 16;
                 spawnHistory.shift();
                 if (bonusDelay < 0) {
+                    var projectedGain = projectedScoreGain(frameRate);
+                    deferForTable = projectedGain > 0 &&
+                        romParameters.indexFor(score + projectedGain) !=
+                        parameterIndex() && shipTransitionFrames <= 0;
                     // A catch can raise the score table's object cap before
                     // the ROM's launch choice on this same frame.
-                    retryAfterCatch = shipTransitionFrames <= 0 &&
+                    retryAfterCatch = !deferForTable &&
+                                      shipTransitionFrames <= 0 &&
                                       activeSpawnCount() >= priorCap;
-                    if (!retryAfterCatch) {
-                        var projectedGain = projectedScoreGain(frameRate);
-                        deferForTable = projectedGain > 0 &&
-                            romParameters.indexFor(score + projectedGain) !=
-                            parameterIndex() && shipTransitionFrames <= 0;
-                        if (!deferForTable) {
-                            attemptRegularSpawn(frameRate, false);
-                        }
+                    if (!retryAfterCatch && !deferForTable) {
+                        attemptRegularSpawn(frameRate, false);
                     }
                 }
             }
             // The ROM chooses a regular spawn before drawing for the next
             // star shot on frames where both are due.
-            if (starCheckDue && starSequenceStage == 2 &&
+            if (!deferForTable && starCheckDue && starSequenceStage == 2 &&
                 (romRandom.sample() & 7) != 0) {
                 starSequenceStage = 3;
                 starSequenceWait = 32;
@@ -1380,14 +1380,18 @@ class DriftView extends WatchUi.View {
                 var repeatWaiting = drops[repeatIndex];
                 if (repeatWaiting.kind == 7 && repeatWaiting.state == 4 &&
                     repeatWaiting.waitFrames + 1 >= 18) {
-                    var repeatLane = romRandom.lane();
-                    if (spawnHistory.claimStar()) {
-                        repeatWaiting.lane = repeatLane;
-                        repeatWaiting.state = 5;
-                        repeatWaiting.age = -frameRate;
-                        starSequenceStage = 1;
-                        starSequenceWait = 16;
-                        starShotsFired += 1;
+                    if (deferForTable) {
+                        deferredStarWaiters.add(repeatWaiting);
+                    } else {
+                        var repeatLane = romRandom.lane();
+                        if (spawnHistory.claimStar()) {
+                            repeatWaiting.lane = repeatLane;
+                            repeatWaiting.state = 5;
+                            repeatWaiting.age = -frameRate;
+                            starSequenceStage = 1;
+                            starSequenceWait = 16;
+                            starShotsFired += 1;
+                        }
                     }
                 }
             }
@@ -1628,6 +1632,26 @@ class DriftView extends WatchUi.View {
             // Catch first for the score table, but retain the slot count
             // used by the ROM's pre-catch spawn eligibility check.
             attemptRegularSpawnAtActive(0, true, preCatchActive);
+            if (starCheckDue && starSequenceStage == 2 &&
+                (romRandom.sample() & 7) != 0) {
+                starSequenceStage = 3;
+                starSequenceWait = 32;
+            }
+            for (var starIndex = 0; starIndex < deferredStarWaiters.size();
+                 starIndex += 1) {
+                var waitingStar = deferredStarWaiters[starIndex];
+                if (waitingStar.state != 4) { continue; }
+                var starLane = romRandom.lane();
+                if (spawnHistory.claimStar()) {
+                    waitingStar.lane = starLane;
+                    waitingStar.state = 5;
+                    waitingStar.age = 0;
+                    waitingStar.y = cannonPath.risingY(0);
+                    starSequenceStage = 1;
+                    starSequenceWait = 16;
+                    starShotsFired += 1;
+                }
+            }
         }
         if (screenState == 1 && missFrames < 0) {
             if (bonusDelay < 0 && score >= nextBonus) {
