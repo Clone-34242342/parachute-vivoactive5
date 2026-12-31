@@ -1,8 +1,8 @@
-# Parachute v0.44 for vívoactive 5
+# Parachute v0.45 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The GitHub v0.44 release is public. It has passed simulator
-testing and awaits a physical watch test. The
+watch build. The v0.45 build passed a normal-screen simulator smoke test and
+awaits a physical watch test. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
 rights holders; this repository does not grant a license to that artwork.
@@ -24,6 +24,18 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.45 score threshold spawn timing
+
+The ROM catches a character before choosing a regular spawn on frames that
+raise the score to a new parameter-table entry. The watch model previously
+used the old score table and old ship side on those frames. A fixed-seed
+automatic-catch comparison diverged at score 600. The adjusted scheduler
+matched the ROM's score and RNG counter through score 623, including that
+transition. The deterministic normal-play replay still matched all 137 score
+events through score 141 and all three miss starts. See
+`docs/score_threshold_spawn_audit_v0.45.md`. These tests do not establish
+one-to-one behavior for other seeds or branches.
 
 ## v0.44 cannon wait during a miss
 

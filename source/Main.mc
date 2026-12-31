@@ -1020,6 +1020,33 @@ class DriftView extends WatchUi.View {
         return count;
     }
 
+    function projectedScoreGain(frameRate) {
+        var gain = 0;
+        for (var i = 0; i < drops.size(); i += 1) {
+            var item = drops[i];
+            var inBoat = demoMode || item.lane == boatLane;
+            if (!inBoat) { continue; }
+            var nextAge = item.age + frameRate;
+            if (item.kind == 4 && item.y + 2 >= 100) {
+                gain += 5;
+            } else if (item.kind == 7 && item.state == 6 &&
+                       nextAge >= 84) {
+                gain += 5;
+            } else if (item.kind == 3 && item.state == 6 &&
+                       nextAge >= 84) {
+                gain += 1;
+            } else if (item.kind <= 2 && item.state == 7 &&
+                       ((nextAge >= 1 && nextAge <= 4) || nextAge >= 99)) {
+                gain += 1;
+            } else if (item.kind <= 2 && item.state == 2 &&
+                       nextAge >= catchAge(item.kind, item.lane,
+                                           item.source)) {
+                gain += 1;
+            }
+        }
+        return gain;
+    }
+
     function attemptRegularSpawn(frameRate, ignoreNewTransition) {
         if (!ignoreNewTransition && shipTransitionFrames > 0) { return; }
         var active = activeSpawnCount();
@@ -1319,6 +1346,7 @@ class DriftView extends WatchUi.View {
             }
             var spawnCooldownBeforeFrame = spawnCooldown;
             var retryAfterCatch = false;
+            var deferForTable = false;
             var priorCap = activeLimit();
             spawnCooldown -= frameRate;
             if (spawnCooldown < 0) {
@@ -1330,7 +1358,13 @@ class DriftView extends WatchUi.View {
                     retryAfterCatch = shipTransitionFrames <= 0 &&
                                       activeSpawnCount() >= priorCap;
                     if (!retryAfterCatch) {
-                        attemptRegularSpawn(frameRate, false);
+                        var projectedGain = projectedScoreGain(frameRate);
+                        deferForTable = projectedGain > 0 &&
+                            romParameters.indexFor(score + projectedGain) !=
+                            parameterIndex() && shipTransitionFrames <= 0;
+                        if (!deferForTable) {
+                            attemptRegularSpawn(frameRate, false);
+                        }
                     }
                 }
             }
@@ -1573,6 +1607,9 @@ class DriftView extends WatchUi.View {
         }
         if (retryAfterCatch && missFrames < 0 && activeLimit() > priorCap &&
             activeSpawnCount() < activeLimit()) {
+            attemptRegularSpawn(0, true);
+        }
+        if (deferForTable && missFrames < 0) {
             attemptRegularSpawn(0, true);
         }
         if (screenState == 1 && missFrames < 0) {
