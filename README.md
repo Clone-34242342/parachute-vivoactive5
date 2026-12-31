@@ -1,9 +1,9 @@
-# Parachute v0.48 for vívoactive 5
+# Parachute v0.49 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The v0.48 build corrects the center-ship Yoshi's fall height.
+watch build. The v0.49 build corrects Yoshi's fall sway timing in each lane.
 The v0.47 rules passed the long altered-route check and normal Easy and Hard
-simulator replays. The v0.48 production build entered gameplay in the
+simulator replays. The v0.49 production build entered gameplay in the
 vívoactive 5 simulator without an IQ error; it awaits a physical watch test. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
@@ -26,6 +26,18 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.49 Yoshi sway timing
+
+Yoshi's horizontal movement now follows the ROM's 224, 128, 32, or 144-age
+cycle according to its fall path. Across five altered ROM routes, the old
+formula missed 14,502 sampled Yoshi horizontal positions. The new formula
+matches all but one; across all ordinary characters, 143,240 of 143,243
+sampled horizontal positions match. The same audit matched 143,234 vertical
+positions. See `docs/ordinary_fall_oam_audit_v0.49.md` for coverage and
+limits.
+The accelerated v0.49 simulator replay still matched all 116 recorded
+score/RNG events through score 120.
 
 ## v0.48 center-ship Yoshi fall
 

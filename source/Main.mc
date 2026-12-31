@@ -2034,14 +2034,24 @@ class DriftView extends WatchUi.View {
                 var fallBitmaps = yoshiFallBitmaps;
                 var fallX = 16 + item.lane * 32;
                 if (item.kind == 1) {
-                    var yoshiPhase = item.age % 224;
-                    fallPose = yoshiPhase < 28 ||
-                               (yoshiPhase >= 112 && yoshiPhase < 140) ? 0 :
-                               (yoshiPhase < 112 ? 1 : 2);
+                    var fallDepth = item.source == 0 ?
+                                    item.lane : 2 - item.lane;
+                    // One sway cycle spans the character's fall path:
+                    // long 224, middle 128, short 32, center-ship 144 ages.
+                    var yoshiUnit = item.source == 2 ? 18 :
+                                    (fallDepth == 0 ? 28 :
+                                     (fallDepth == 1 ? 16 : 4));
+                    var yoshiPhase = item.age % (yoshiUnit * 8);
+                    fallPose = yoshiPhase < yoshiUnit ||
+                               (yoshiPhase >= yoshiUnit * 4 &&
+                                yoshiPhase < yoshiUnit * 5) ? 0 :
+                               (yoshiPhase < yoshiUnit * 4 ? 1 : 2);
                     fallX += fallPose == 0 ? 0 : (fallPose == 1 ? 1 : -2);
-                    if (yoshiPhase >= 56 && yoshiPhase < 84) {
+                    if (yoshiPhase >= yoshiUnit * 2 &&
+                        yoshiPhase < yoshiUnit * 3) {
                         fallX += 1;
-                    } else if (yoshiPhase >= 168 && yoshiPhase < 196) {
+                    } else if (yoshiPhase >= yoshiUnit * 6 &&
+                               yoshiPhase < yoshiUnit * 7) {
                         fallX -= 1;
                     }
                 } else {
