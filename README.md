@@ -38,6 +38,9 @@ positions. See `docs/ordinary_fall_oam_audit_v0.49.md` for coverage and
 limits.
 The accelerated v0.49 simulator replay still matched all 116 recorded
 score/RNG events through score 120.
+An additional [falling-pose audit](docs/fall_pose_oam_audit.md) matched
+143,238 of 143,243 ROM upper-tile signatures and found exact pixel matches
+for nine isolated ordinary fall bitmap exemplars.
 
 ## v0.48 center-ship Yoshi fall
 
