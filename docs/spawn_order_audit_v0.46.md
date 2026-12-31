@@ -49,6 +49,24 @@ python3 tools/verify_history_route.py \
   tests/data/auto_catch_history_v046_watch.log.gz
 ```
 
+An ordinary-actor comparison aligned 42,695 frames uniquely by score and RNG
+counter. It matched Toad, Yoshi, and DK Jr. kind, state, and age on every one
+of those frames through score 1,000. For launch state, the ROM's origin
+coordinates also matched the model's source and lane; for falling state, its
+target X matched the model's lane. These frames include 42,277 with at least
+one ordinary actor and 134,853 actor records. Another 245 watch frames could
+not be uniquely paired by score and counter, so they are not included in
+this check. The comparison does not check vertical pixel placement, sprite
+poses, cannon/bonus/hazard actors, or the visible Garmin redraw cadence.
+Recheck with:
+
+```sh
+python3 tools/verify_ordinary_objects.py \
+  tests/data/easy_hard_same_seed_star_route_objects.csv.gz \
+  tests/data/auto_catch_ordinary_v046_watch.log.gz \
+  --through-score 1000 --min-frames 40000
+```
+
 This proves the recorded event sequence for one altered seed and route. It
 does not prove all intermediate object states, normal player input, Hard
 misses, fish rescues, Boo/bombs/hearts, every animation frame, or physical
