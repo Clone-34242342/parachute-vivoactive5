@@ -957,7 +957,7 @@ class DriftView extends WatchUi.View {
 
     function fallY(kind, lane, source, age) {
         var depthLane = source == 0 ? lane : 2 - lane;
-        return fallHeights.y(kind, depthLane, age);
+        return fallHeights.y(kind, depthLane, source, age);
     }
 
     function spawnNext(frameRate) {

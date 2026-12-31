@@ -1,4 +1,5 @@
-// OAM-derived fall top y; sampled in four Easy/Hard catch and two natural runs.
+// OAM-derived fall top y; side paths sampled in four Easy/Hard catch and two
+// natural runs. Center-ship Yoshi sampled across five fixed-seed ROM routes.
 // Age zero retains the separately verified first-frame art anchor.
 class FallHeights {
     var paths;
@@ -53,12 +54,24 @@ class FallHeights {
             [
                 87, 89, 89, 89, 88, 88, 88, 88, 87, 87, 87, 87, 90, 90, 90, 91, 92, 92, 92, 93,
                 92, 92, 93, 93, 91, 92, 92, 92, 94, 95, 95, 95
+            ],
+            // Center-ship Yoshi ages 0..143; visible ages 1..143 from OAM.
+            [
+                52, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 58, 58, 58, 58, 58, 59, 59, 58, 58,
+                58, 58, 59, 59, 59, 59, 60, 60, 60, 60, 60, 60, 60, 61, 61, 61, 59, 59, 60, 60,
+                60, 61, 61, 61, 62, 62, 62, 62, 63, 63, 63, 64, 64, 64, 67, 67, 67, 68, 68, 68,
+                69, 69, 70, 70, 70, 70, 71, 71, 71, 72, 72, 72, 74, 74, 74, 74, 75, 75, 76, 76,
+                76, 76, 76, 77, 77, 78, 78, 79, 79, 79, 79, 79, 79, 79, 80, 80, 80, 81, 81, 81,
+                81, 82, 82, 83, 83, 83, 84, 84, 82, 82, 83, 83, 83, 84, 84, 85, 85, 85, 85, 86,
+                86, 86, 87, 87, 88, 88, 90, 90, 91, 91, 91, 92, 92, 92, 93, 93, 93, 93, 94, 94,
+                94, 95, 95, 95
             ]
         ];
     }
-    function y(kind, depth, age) {
+    function y(kind, depth, source, age) {
         var path = kind == 0 || kind == 3 ? paths[0] :
-                   (kind == 1 ? paths[1 + depth] : paths[4]);
+                   (kind == 1 ? (source == 2 ? paths[5] : paths[1 + depth]) :
+                    paths[4]);
         if (age < 0) { return path[0]; }
         if (age >= path.size()) { return path[path.size() - 1]; }
         return path[age];
