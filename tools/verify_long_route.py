@@ -28,6 +28,8 @@ def main():
         match = score_line.search(line)
         if match:
             watch_scores.append((int(match.group(2)), int(match.group(1))))
+            if watch_scores[-1][0] >= args.through_score:
+                break
     if not watch_scores or watch_scores[-1][0] < args.through_score:
         raise SystemExit("watch trace did not reach required score")
     for position, actual in enumerate(watch_scores):

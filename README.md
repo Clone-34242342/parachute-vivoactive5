@@ -1,7 +1,7 @@
-# Parachute v0.45 for vívoactive 5
+# Parachute v0.46 for vívoactive 5
 
 This repository contains the Connect IQ source and graphics for the current
-watch build. The v0.45 build passed a normal-screen simulator smoke test and
+watch build. The v0.46 build passed a normal-screen simulator smoke test and
 awaits a physical watch test. The
 original Game Boy ROM and the private Garmin developer key
 are not included. The extracted game artwork remains the property of its
@@ -24,6 +24,20 @@ the boat and three catch lanes remain visible. Menus use an uppercase and
 lowercase bitmap font extracted from the supplied ROM.
 The boat artwork includes the three ROM pixel rows previously clipped from
 the top of Mario's cap.
+
+## v0.46 long-route RNG order
+
+The automatic-catch comparison now matches all 832 recorded ROM score and RNG
+counter events through score 1,000. Three call-order issues caused the first
+differences at scores 659, 705, and 991: the ROM chooses a regular spawn
+before checking the next star shot; it does not retry a spawn after a cap
+increase while bonus objects remain; and its spawn eligibility draw uses the
+pre-catch object count even when the score table is updated after the catch.
+See `docs/spawn_order_audit_v0.46.md`. This altered route cannot establish
+one-to-one behavior for normal inputs, misses, fish, or hazards. A separate
+normal Easy replay still matches 137 score events and three miss starts
+through score 141; a no-input Hard replay matches one score and three miss
+starts at the tested seed.
 
 ## v0.45 score threshold spawn timing
 
